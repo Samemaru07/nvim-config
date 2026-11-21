@@ -12,8 +12,8 @@ return {
 			userDictionary = "~/.skkeleton",
 			completionRankFile = "~/.skk/rank.json",
 			eggLikeNewline = true,
-			markerHenkan = "▼",
-			markerHenkanSelect = "▼",
+			markerHenkan = "▽",
+			markerHenkanSelect = "＊",
 		})
 
 		vim.fn["ddc#custom#patch_global"]({
