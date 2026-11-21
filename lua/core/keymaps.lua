@@ -256,6 +256,7 @@ vim.api.nvim_create_autocmd("User", {
 		vim.fn["skkeleton#register_keymap"]("input", "<C-j>", "disable")
 		vim.fn["skkeleton#register_keymap"]("input", "<C-g>", "escape")
 		vim.fn["skkeleton#register_keymap"]("henkan", "<C-g>", "escape")
+		vim.fn["skkeleton#register_keymap"]("input", "l", "henkanPoint")
 	end,
 })
 
