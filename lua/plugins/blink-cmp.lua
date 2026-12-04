@@ -22,6 +22,17 @@ return {
 					preselect = false,
 				},
 			},
+			accept = {
+				auto_brackets = {
+					-- texlabは全コマンドをFunction種別で返し、引数なしコマンドにも括弧が付くため、tex系を対象外にする
+					kind_resolution = {
+						blocked_filetypes = { "typescriptreact", "javascriptreact", "vue", "tex", "plaintex" },
+					},
+					semantic_token_resolution = {
+						blocked_filetypes = { "typescriptreact", "javascriptreact", "vue", "tex", "plaintex" },
+					},
+				},
+			},
 		},
 		sources = {
 			default = { "lsp", "path", "snippets", "buffer", "emoji" },
