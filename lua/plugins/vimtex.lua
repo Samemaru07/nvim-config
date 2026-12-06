@@ -18,5 +18,6 @@ return {
 				"-shell-escape",
 			},
 		}
+		vim.g.vimtex_mappings_disable = { i = { "]]" } }
 	end,
 }
