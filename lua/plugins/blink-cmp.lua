@@ -36,7 +36,19 @@ return {
 		},
 		sources = {
 			default = { "lsp", "path", "snippets", "buffer", "emoji" },
+			-- texlabが出さないsiunitx等のパッケージコマンドを、vimtexのomni補完から補う
+			per_filetype = {
+				tex = { inherit_defaults = true, "omni" },
+			},
 			providers = {
+				buffer = {
+					transform_items = function(_, items)
+						-- 日本語と英字が連続した文字列が1単語として候補に出るため、非ASCIIを含む候補を除外する
+						return vim.tbl_filter(function(item)
+							return not item.label:find("[\128-\255]")
+						end, items)
+					end,
+				},
 				path = {
 					enabled = function()
 						return not vim.tbl_contains({ "markdown", "tex", "plaintex" }, vim.bo.filetype)
