@@ -41,6 +41,15 @@ return {
 				tex = { inherit_defaults = true, "omni" },
 			},
 			providers = {
+				omni = {
+					transform_items = function(_, items)
+						-- texlabの候補と重複するため、omniの候補はsiunitxのコマンドだけに絞る
+						return vim.tbl_filter(function(item)
+							local detail = item.labelDetails and item.labelDetails.detail or ""
+							return detail:find("siunitx", 1, true) ~= nil
+						end, items)
+					end,
+				},
 				buffer = {
 					transform_items = function(_, items)
 						-- 日本語と英字が連続した文字列が1単語として候補に出るため、非ASCIIを含む候補を除外する
