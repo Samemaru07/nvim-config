@@ -301,7 +301,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		map("n", "gr", vim.lsp.buf.references, vim.tbl_extend("force", buf_opts, { desc = "Find references" }))
 		-- 現在のファイル内の関数・クラス・変数を一覧表示
 		map("n", "<leader>;", function()
-			vim.cmd("Telescope lsp_document_symbols sorting_strategy=ascending")
+			-- texは階層表示ができるvimtexの目次を使う。それ以外はtelescopeのシンボル一覧
+			if vim.bo.filetype == "tex" then
+				vim.cmd("VimtexTocToggle")
+			else
+				vim.cmd("Telescope lsp_document_symbols sorting_strategy=ascending")
+			end
 		end, vim.tbl_extend("force", buf_opts, { desc = "Document Symbols" }))
 		-- カーソルの型情報・ドキュメントをポップアップ表示する
 		map("n", "K", vim.lsp.buf.hover, vim.tbl_extend("force", buf_opts, { desc = "Hover documentation" }))
