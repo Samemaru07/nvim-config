@@ -346,3 +346,6 @@ map("n", "C", '"_C', opts)
 map("n", "s", '"_s', opts)
 map("n", "S", '"_S', opts)
 map("n", "D", '"_D', opts)
+
+-- 検索ハイライトの削除
+map({ "n" }, "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
