@@ -74,6 +74,10 @@ return {
 
 		alpha.setup(dashboard.config)
 
+		-- ダッシュボードだけ不透明にするため、kanagawaの背景色を明示した専用ハイライトを定義する
+		local colors = require("kanagawa.colors").setup()
+		vim.api.nvim_set_hl(0, "AlphaOpaque", { fg = colors.theme.ui.fg, bg = colors.theme.ui.bg })
+
 		-- ボタンを1行にまとめたため、ショートカットキーはバッファローカルで手動定義する
 		vim.api.nvim_create_autocmd("FileType", {
 			pattern = "alpha",
@@ -83,6 +87,24 @@ return {
 					require("oil").open_float(nil, { preview = {} })
 				end, { buffer = ev.buf, silent = true })
 				vim.keymap.set("n", "q", "<cmd>qa<cr>", { buffer = ev.buf, silent = true })
+
+				-- 同じウィンドウで開く別のファイルに設定が残らないよう、alphaの表示中だけ不透明な背景を割り当てる
+				local function set_opaque(enable)
+					vim.wo.winhighlight = enable and "Normal:AlphaOpaque,NormalNC:AlphaOpaque" or ""
+				end
+				set_opaque(true)
+				vim.api.nvim_create_autocmd("BufEnter", {
+					buffer = ev.buf,
+					callback = function()
+						set_opaque(true)
+					end,
+				})
+				vim.api.nvim_create_autocmd("BufLeave", {
+					buffer = ev.buf,
+					callback = function()
+						set_opaque(false)
+					end,
+				})
 			end,
 		})
 
