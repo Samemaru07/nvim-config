@@ -4,8 +4,10 @@ return {
 	opts = {
 		options = {
 			parsers = {
+				-- Blue や red などの色の単語はハイライトせず、16進数コードのみ対象にする
+				names = { enable = false },
 				hex = {
-					defalt = true,
+					default = true,
 					hash_aarrggbb = true,
 					rrggbbaa = false,
 				},
