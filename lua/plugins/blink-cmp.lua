@@ -35,7 +35,8 @@ return {
 			},
 		},
 		sources = {
-			default = { "lsp", "path", "snippets", "buffer", "emoji" },
+			-- bufferは日本語を含む無関係な候補が出るため使わず、LSPなどの補完のみにする
+			default = { "lsp", "path", "snippets", "emoji" },
 			-- texlabが出さないsiunitx等のパッケージコマンドを、vimtexのomni補完から補う
 			per_filetype = {
 				tex = { inherit_defaults = true, "omni" },
@@ -47,14 +48,6 @@ return {
 						return vim.tbl_filter(function(item)
 							local detail = item.labelDetails and item.labelDetails.detail or ""
 							return detail:find("siunitx", 1, true) ~= nil
-						end, items)
-					end,
-				},
-				buffer = {
-					transform_items = function(_, items)
-						-- 日本語と英字が連続した文字列が1単語として候補に出るため、非ASCIIを含む候補を除外する
-						return vim.tbl_filter(function(item)
-							return not item.label:find("[\128-\255]")
 						end, items)
 					end,
 				},
