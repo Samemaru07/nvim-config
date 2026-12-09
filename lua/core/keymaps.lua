@@ -54,8 +54,16 @@ local function format_and_save(on_complete)
 			end
 
 			if err and not err:find("No formatters available") then
-				vim.fn.setqflist({ { text = "Conform: " .. err, type = "E" } })
+				-- 成功時に自分が書いたエラーだけを消せるよう、タイトルを付けて登録する
+				vim.fn.setqflist({}, " ", {
+					title = "Conform",
+					items = { { text = "Conform: " .. err, type = "E" } },
+				})
 				vim.cmd("copen")
+			elseif vim.fn.getqflist({ title = 0 }).title == "Conform" then
+				-- 前回のフォーマットエラーが残らないよう、Conformのquickfixだけを空にして閉じる
+				vim.fn.setqflist({}, "r", { title = "", items = {} })
+				vim.cmd("cclose")
 			end
 
 			if vim.api.nvim_buf_get_name(bufnr) ~= "" then
