@@ -1,11 +1,8 @@
-# Neovim Config — ヒロインたちが見守る快適で最高の開発環境
+# Neovim Config — ヒロインたちが彩る開発環境
 
 🇯🇵 日本語 | 🇺🇸 [English](/README.en.md)
 
 ![header](./assets/header.png)
-
-![dashboard](./assets/dashboard.png)
-![demo](./assets/demo.png)
 
 ## 特徴
 
@@ -74,24 +71,24 @@ nvim
 - レジスタ (`"`) はシステムのクリップボードと共有されます。
 - その他のキーバインドは `<leader>` を押すと表示される `which-key` のガイドから確認できます。
 
-| キー               | モード             | 動作                                                       |
-| :----------------- | :----------------- | :--------------------------------------------------------- |
-| `<C-s>`            | n, i, v            | フォーマット & 保存                                        |
-| `<leader>sq`       | n, v               | フォーマット & 保存 & バッファ削除                         |
-| `<C-g>`            | i, v, c, t         | Escキー（ターミナルではノーマルモードへ移行）              |
-| `<C-j>`            | i, c               | SKK日本語入力のトグル                                      |
-| `dd` / `c`         | n, v               | ブラックホールレジスタへ削除・変更（クリップボードを維持） |
-| `xx` / `<leader>x` | n                  | 行をクリップボードへカット                                 |
-| `p`                | v                  | レジスタを上書きせずに貼り付け                             |
-| `s`                | n, v, o            | Flashによるラベルジャンプ                                  |
-| `<C-\>`            | i, n, t            | ターミナルのトグル                                         |
-| `<leader>ff`       | n                  | ファイル検索（Telescope）                                  |
-| `<leader>fg`       | n                  | 全文検索 / grep（Telescope）                               |
-| `<leader>o`        | n                  | Oil起動（フローティング）                                  |
-| `<leader>g`        | n                  | LazyGit起動                                                |
-| `<localleader>ll`  | n                  | LaTeXコンパイル開始 / 停止（VimTeX）                       |
-| `<localleader>mc`  | n                  | Notebookの現在セルを実行（Molten）                         |
-| `;`                | i / かなモードオン | SKKのSticky Shift（Skkeleton）                             |
+| キー               | モード               | 動作                                                       |
+| :----------------- | :------------------- | :--------------------------------------------------------- |
+| `<C-s>`            | n, i, v              | フォーマット & 保存                                        |
+| `<leader>sq`       | n, v                 | フォーマット & 保存 & バッファ削除                         |
+| `<C-g>`            | i, v, c, t           | Escキー（ターミナルではノーマルモードへ移行）              |
+| `dd` / `c`         | n, v                 | ブラックホールレジスタへ削除・変更（クリップボードを維持） |
+| `xx` / `<leader>x` | n                    | 行をクリップボードへカット                                 |
+| `p`                | v                    | レジスタを上書きせずに貼り付け                             |
+| `s`                | n, v, o              | Flashによるラベルジャンプ                                  |
+| `<C-\>`            | i, n, t              | ターミナルのトグル                                         |
+| `<leader>ff`       | n                    | ファイル検索（Telescope）                                  |
+| `<leader>fg`       | n                    | 全文検索 / grep（Telescope）                               |
+| `<leader>o`        | n                    | Oil起動（フローティング）                                  |
+| `<leader>g`        | n                    | LazyGit起動                                                |
+| `<localleader>ll`  | n                    | LaTeXコンパイル開始 / 停止（VimTeX）                       |
+| `<localleader>mc`  | n                    | Notebookの現在セルを実行（Molten）                         |
+| `<C-j>`            | i, c                 | SKK日本語入力のトグル                                      |
+| `;`                | i（SKKかなモード時） | Sticky Shift（Skkeleton）                                  |
 
 ## こだわりポイント
 
