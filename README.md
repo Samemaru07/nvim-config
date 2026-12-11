@@ -1,457 +1,107 @@
-# Neovim Configure
+# Neovim Config — ヒロインたちが見守る快適で最高の開発環境
 
-###### 🇯🇵 日本語 | 🇺🇸 [English](/README.en.md)
+🇯🇵 日本語 | 🇺🇸 [English](/README.en.md)
 
-<div align="center">
-    <h3>アニメキャラが見守るNeovim設定</h3>
-</div>
+![header](./assets/header.png)
 
-<div align="center">
-    <h5>思考の速度でコードを書くことが楽しくなる最高のエディタがここに。</h5>
-</div>
-
-<div align="center">
-
-[![Editor](https://img.shields.io/badge/Editor-Neovim-57A143?style=flat-square&logo=neovim&logoColor=white)](https://neovim.io)
-[![Language](https://img.shields.io/badge/Language-Lua-2C2D72?style=flat-square&logo=lua&logoColor=white)](https://www.lua.org)
-[![Plugin Manager](https://img.shields.io/badge/Plugin%20Manager-lazy.nvim-4A90D9?style=flat-square)](https://github.com/folke/lazy.nvim)
-[![License](https://img.shields.io/badge/License-MIT-888780?style=flat-square)](./LICENSE)
-
-</div>
-
-![dashbaord](./assets/dashboard.png)
+![dashboard](./assets/dashboard.png)
 ![demo](./assets/demo.png)
 
-> **💡 Note:** 掲載している画像は、実際の表示と若干異なる場合があります。
-> 背景画像は、エミュレータやOS側の設定によるものです
+## 特徴
 
-## ⭐ 特徴
+- **カラースキーム**: [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim) ベースの落ち着いた配色
+- **プラグイン管理**: [lazy.nvim](https://github.com/folke/lazy.nvim) と [Mason](https://github.com/williamboman/mason.nvim) によるプラグイン・LSP・フォーマッタの自動セットアップ
+- **言語サポート**: Lua、Python、C、Web系、Bash、LaTeX、PHP、SQL、QMLなどのLSP・自動整形に対応
+- **執筆・研究環境**: [VimTeX](https://github.com/lervag/vimtex)・[Molten](https://github.com/benlubas/molten-nvim)・[skkeleton](https://github.com/vim-skk/skkeleton) によるLaTeX執筆、Jupyter実行、快適なSKK日本語入力
+- **自作スニペット**: LaTeX・BibTeX向けの入力補助を収録
+- **高速な検索・移動**: [Telescope](https://github.com/nvim-telescope/telescope.nvim) と [Flash](https://github.com/folke/flash.nvim) によるファイル検索・カーソル移動
+- **キャラクター演出**: 起動画面のダッシュボード、編集操作ごとの通知、保存状態に応じたステータスライン表示など、アニメキャラが開発をサポート
 
-- 🎨 カラースキーム: [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim)
-- 📦 プラグイン管理: [lazy.nvim](https://github.com/folke/lazy.nvim) (起動時に自動インストール)
-- 🔧 LSP: [Mason](https://github.com/williamboman/mason.nvim)で自動セットアップ。
-- 🌸 ダッシュボード: 園崎 魅音ちゃんのアスキーアートとメッセージで出迎え (**ひぐらしのなく頃に**)
-- 💬 通知: コピー・ペースト・デリートなどのたびにキャラからメッセージが届く (**コードギアス・青ブタ・艦これ・チェンソーマン・攻殻機動隊S.A.C.**)
-- ⚔️ ステータスライン: 「保存しておけばどうということはない！」、「そんなファイル、保存してやる！！」 (**機動戦士ガンダム & Zガンダム**)
+## 前提条件
 
-## 📋 前提条件
+- **OS**: Arch Linux（WSLにも対応）
+- **パッケージマネージャ**: `pacman`
 
-- OS: Linux (WSLにも対応)
-    - Arch LinuxおよびWSL上のArch Linuxで動作確認済みです。
-    - パッケージ管理にはArch Linuxの`pacman`を使用します。
-
-## 📁 ディレクトリ構成
+## ディレクトリ構成
 
 ```
 nvim/
     ├ init.lua              # エントリーポイント
-    ├ lazy-lock.json        # プラグインのバージョンロックファイル
+    ├ lazy-lock.json        # プラグインのロックファイル
+    ├ .clang-format         # C系言語用フォーマッタ (C, C++, Objective-*対応)
     ├ lua/
     │   ├ core/             # オプション・キーマップ・オートコマンド
     │   ├ plugins/          # プラグイン設定 (lazy.nvim)
-    │   └ data/             # 通知メッセージのデータ
-    ├ .clang-format         # C系言語用フォーマッタ (C, C++, Objective-*対応)
+    │   ├ data/             # 通知メッセージのデータ
+    │   └ snippets/         # 自作スニペット
     └ assets/               # README用画像
 ```
 
-## 🚀 インストール
+## インストール
 
-本設定はArch Linuxを対象としています。
-WSL上のArch Linuxでも利用できます。
-
-##### 0. 事前準備
+### 1. 事前準備とクローン
 
 ```bash
 sudo pacman -S --needed git curl unzip sudo
-```
-
-##### 1. リポジトリのクローン
-
-```bash
 git clone https://github.com/Samemaru07/nvim-config ~/.config/nvim
 ```
 
-##### 2. 依存パッケージ等のインストール
+### 2. 依存パッケージの導入
 
-Neovim、Treesitter、LSP、LaTeX、Jupyter、SKKに必要なパッケージと補助ファイルをスクリプトで導入します。
-WSL上のArch Linuxでは`win32yank.exe`も自動展開します。
+Neovim・Treesitter・LaTeX・Jupyter・SKKに必要なパッケージや補助ファイルを一括導入します（WSL環境では `win32yank.exe` も展開されます）。
 
 ```bash
 ~/.config/nvim/install.sh
 ```
 
-スクリプトは何度実行しても既存のパッケージや辞書を再利用します。
-GitHub連携を利用する場合は、インストール後に認証してください。
+GitHub連携を利用する場合は、認証を行ってください。
 
 ```bash
 gh auth login
 ```
 
-> **💡 Note:** ユーザー辞書（`~/.skkeleton`）はskkeletonが初回変換時に自動生成します。
-
-##### 3. 初回起動
+### 3. 初回起動
 
 ```bash
 nvim
 ```
 
-> **💡 Tip:** 起動するとlazy.nvimが自動でプラグインをインストールします。
-> Masonも自動でLSPサーバをセットアップします。
-
-## 🔌 プラグイン一覧
-
-<details>
-<summary>UI</summary>
-
-| プラグイン名                                                        | 説明                 |
-| ------------------------------------------------------------------- | -------------------- |
-| [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) | アイコン表示         |
-| [bufferline.nvim](https://github.com/akinsho/bufferline.nvim)       | バッファライン表示   |
-| [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)        | ステータスライン     |
-| [toggleterm.nvim](https://github.com/akinsho/toggleterm.nvim)       | ターミナルトグル     |
-| [trouble.nvim](https://github.com/folke/trouble.nvim)               | 診断・参照の一覧表示 |
-| [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim)           | カラースキーム       |
-| [alpha-nvim](https://github.com/goolord/alpha-nvim)                 | ダッシュボード       |
-| [hlchunk.nvim](https://github.com/shellRaining/hlchunk.nvim)        | インデントハイライト |
-| [noice.nvim](https://github.com/folke/noice.nvim)                   | UI拡張               |
-| [nui.nvim](https://github.com/MunifTanjim/nui.nvim)                 | UI部品ライブラリ     |
-| [nvim-notify](https://github.com/rcarriga/nvim-notify)              | 通知システム         |
-| [which-key.nvim](https://github.com/folke/which-key.nvim)           | キーバインド表示     |
-| [todo-comments.nvim](https://github.com/folke/todo-comments.nvim)   | TODOコメント強調     |
-
-</details>
-
-<details>
-<summary>LSP</summary>
-
-| プラグイン名                                                                              | 説明                        |
-| ----------------------------------------------------------------------------------------- | --------------------------- |
-| [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)                                | LSP設定                     |
-| [mason.nvim](https://github.com/williamboman/mason.nvim)                                  | LSP/DAP/Linterマネージャ    |
-| [mason-tool-installer.nvim](https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim) | Masonツール自動インストール |
-| [mason-lspconfig.nvim](https://github.com/williamboman/mason-lspconfig.nvim)              | Mason-LSP連携               |
-| [lazydev.nvim](https://github.com/folke/lazydev.nvim)                                     | Lua LSP拡張                 |
-| [luvit-meta](https://github.com/Bilal2453/luvit-meta)                                     | Lua型定義                   |
-| [fidget.nvim](https://github.com/j-hui/fidget.nvim)                                       | LSP進捗表示                 |
-
-</details>
-
-<details>
-<summary>補完</summary>
-
-| プラグイン名                                                                        | 説明              |
-| ----------------------------------------------------------------------------------- | ----------------- |
-| [blink.cmp](https://github.com/saghen/blink.cmp)                                    | 補完エンジン      |
-| [blink-emoji.nvim](https://github.com/moyiz/blink-emoji.nvim)                       | 絵文字補完ソース  |
-| [friendly-snippets](https://github.com/rafamadriz/friendly-snippets)                | スニペット集      |
-| [skkeleton](https://github.com/vim-skk/skkeleton)                                   | SKK日本語入力     |
-| [denops.vim](https://github.com/vim-denops/denops.vim)                              | Denoランタイム    |
-| [skkeleton_indicator.nvim](https://github.com/delphinus/skkeleton_indicator.nvim)   | SKKモード表示     |
-| [skkeleton-henkan-highlight](https://github.com/NI57721/skkeleton-henkan-highlight) | SKK変換ハイライト |
-| [ddc.vim](https://github.com/Shougo/ddc.vim)                                        | 補完基盤          |
-| [pum.vim](https://github.com/Shougo/pum.vim)                                        | 補完メニューUI    |
-| [ddc-ui-pum](https://github.com/Shougo/ddc-ui-pum)                                  | ddc用PUM UI       |
-
-</details>
-
-<details>
-<summary>エディタ</summary>
-
-| プラグイン名                                                          | 説明                       |
-| --------------------------------------------------------------------- | -------------------------- |
-| [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) | シンタックス解析・折り畳み |
-| [nvim-autopairs](https://github.com/windwp/nvim-autopairs)            | 括弧自動補完               |
-| [Comment.nvim](https://github.com/numToStr/Comment.nvim)              | コメントトグル             |
-| [nvim-surround](https://github.com/kylechui/nvim-surround)            | 囲み文字操作               |
-| [vim-matchup](https://github.com/andymass/vim-matchup)                | 対応する括弧の強調         |
-| [emmet-vim](https://github.com/mattn/emmet-vim)                       | HTML/CSS展開               |
-| [nvim-ts-autotag](https://github.com/windwp/nvim-ts-autotag)          | HTMLタグ自動補完           |
-
-</details>
-
-<details>
-<summary>言語</summary>
-
-| プラグイン名                                                                      | 説明               |
-| --------------------------------------------------------------------------------- | ------------------ |
-| [vimtex](https://github.com/lervag/vimtex)                                        | LaTeX統合環境      |
-| [markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim)          | Markdownプレビュー |
-| [bibcite.nvim](https://github.com/aidavdw/bibcite.nvim)                           | BibTeX管理         |
-| [NotebookNavigator.nvim](https://github.com/GCBallesteros/NotebookNavigator.nvim) | Notebook操作       |
-| [image.nvim](https://github.com/3rd/image.nvim)                                   | 画像表示           |
-| [molten-nvim](https://github.com/benlubas/molten-nvim)                            | Jupyter風実行環境  |
-| [jupytext.nvim](https://github.com/GCBallesteros/jupytext.nvim)                   | Notebook同期       |
-| [nvim-lint](https://github.com/mfussenegger/nvim-lint)                            | Linter管理         |
-| [conform.nvim](https://github.com/stevearc/conform.nvim)                          | フォーマッタ管理   |
-
-</details>
-
-<details>
-<summary>ツール</summary>
-
-| プラグイン名                                                                             | 説明                          |
-| ---------------------------------------------------------------------------------------- | ----------------------------- |
-| [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)                       | ファジーファインダ            |
-| [nvim-spectre](https://github.com/nvim-pack/nvim-spectre)                                | 検索置換UI                    |
-| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)                              | Git差分表示                   |
-| [telescope-fzf-native.nvim](https://github.com/nvim-telescope/telescope-fzf-native.nvim) | Telescope高速化               |
-| [plenary.nvim](https://github.com/nvim-lua/plenary.nvim)                                 | Lua関数ライブラリ             |
-| [vim-bbye](https://github.com/moll/vim-bbye)                                             | バッファ削除補助              |
-| [oil.nvim](https://github.com/stevearc/oil.nvim)                                         | ファイル操作 (バッファ編集型) |
-| [octo.nvim](https://github.com/pwntester/octo.nvim)                                      | GitHub Issue/PR操作           |
-
-</details>
-
-## 🛠️ ツール一覧
-
-<details>
-<summary>フォーマッタ</summary>
-
-| ツール名               | 対象言語                                     |
-| ---------------------- | -------------------------------------------- |
-| prettier               | HTML、JavaScript、TypeScript、JSON、Markdown |
-| black                  | Python                                       |
-| clang_format           | C、C++、Processing                           |
-| pint                   | PHP                                          |
-| stylua                 | Lua                                          |
-| shfmt                  | Shell                                        |
-| pg_format              | SQL                                          |
-| latexindent            | LaTeX、BibTeX                                |
-| verible-verilog-format | Verilog                                      |
-| goimports              | Go                                           |
-| qmlformat              | QML                                          |
-| markdownlint           | Markdown                                     |
-
-</details>
-
-<details>
-<summary>Linter</summary>
-
-| ツール名   | 対象言語 |
-| ---------- | -------- |
-| ruff       | Python   |
-| ghdl       | VHDL     |
-| shellcheck | Shell    |
-
-</details>
-
-<details>
-<summary>LaTeX</summary>
-
-| ツール名      | 説明                  |
-| ------------- | --------------------- |
-| latexmk       | LaTeX自動ビルドツール |
-| lualatex      | LaTeXエンジン         |
-| neovim-remote | vimtex用リモート操作  |
-| zathura       | PDFビューア           |
-
-</details>
-
-<details>
-<summary>SKK辞書</summary>
-
-| 辞書名       | 説明                    |
-| ------------ | ----------------------- |
-| SKK-JISYO.L  | SKK辞書（システム辞書） |
-| ~/.skkeleton | SKKユーザー辞書         |
-
-</details>
-
-## ⌨️ キーマップ一覧
-
-- `<leader>`, `<localleader>`はスペースキーです。
-- `<C>: Ctrl`, `<A>: Alt`, `<S>: Shift`です。
-- モードの略称: `n` = ノーマル、`i` = インサート、`v` = ビジュアル、`c` = コマンド、`t` = ターミナル、`s` = セレクト、`o` = オペレータ待機 [^footnote]
-    [^footnote]: `s`(セレクト) と `o`(オペレータ待機)は主にプラグインが内部で使用するモードです。通常操作で意識する必要はありません。
-- 本configでは、レジスタ (`"`) がシステムのクリップボードと共有されます。`y` でのコピー、`p` でのペーストが、そのままクリップボードに反映されます。
-
-<details>
-<summary>基本編集</summary>
-
-| キー                     | モード        | 動作                                 |
-| ------------------------ | ------------- | ------------------------------------ |
-| `<leader>h/j/k/l`        | n             | ウィンドウ移動（左/下/上/右）        |
-| `<C-g>`                  | i, v, c, s, o | Escキー                              |
-| `<C-g>`                  | t             | ターミナルノーマルへ移行             |
-| `<C-Right/Left>`         | t             | 単語移動（右/左）                    |
-| `<C-s>`                  | n, i, v       | フォーマット & 保存                  |
-| `<leader>sq`             | n, v          | フォーマット & 保存 & バッファ削除   |
-| `<leader>q`              | n             | バッファ削除（保存なし）             |
-| `<C-a>`                  | n, v          | 全選択                               |
-| `<C-h>`                  | i, n          | 単語削除（後方）                     |
-| `<C-l>`                  | i, n          | 単語削除（前方）                     |
-| `<A-Up/Down/Left/Right>` | n, i, v, t    | ウィンドウリサイズ                   |
-| `<leader><Up/Down>`      | n, v          | 行移動                               |
-| `<leader>cu/cd`          | n, v          | 行複製（上/下）                      |
-| `dd`                     | n             | 行削除（ブラックホールレジスタ）     |
-| `xx`                     | n             | 行カット                             |
-| `d` / `x`                | v             | 削除 / カット                        |
-| `c`                      | n, v          | 変更（ブラックホールレジスタ）       |
-| `C` / `s` / `S` / `D`    | n             | 変更・削除（ブラックホールレジスタ） |
-| `p`                      | v             | 貼り付け（レジスタを上書きしない）   |
-| `d` / `x`                | v             | 削除 / カット                        |
-| `+/-`                    | n             | 数値インクリメント/デクリメント      |
-| `<S-e>`                  | n, v          | 対応する括弧へジャンプ               |
-| `<C-\>`                  | i, n, t       | ターミナルをトグル                   |
-
-</details>
-
-<details>
-<summary>折り畳み</summary>
-
-| キー | モード | 動作                           |
-| ---- | ------ | ------------------------------ |
-| `zc` | n      | カーソル位置の折り畳みを閉じる |
-| `zo` | n      | カーソル位置の折り畳みを開く   |
-| `za` | n      | 折り畳みの開閉を切り替える     |
-| `zM` | n      | すべての折り畳みを閉じる       |
-| `zR` | n      | すべての折り畳みを開く         |
-
-</details>
-
-<details>
-<summary>ファイル・検索・バッファ</summary>
-
-| キー          | モード | 動作                                 |
-| ------------- | ------ | ------------------------------------ |
-| `<leader>ff`  | n      | ファイル検索                         |
-| `<leader>fg`  | n      | 全ファイル検索（grep）               |
-| `<leader>fb`  | n      | バッファ一覧                         |
-| `<leader>fh`  | n      | ヘルプタグ検索                       |
-| `<leader>fc`  | n      | 検索置換UI（Spectre）                |
-| `<leader>sr`  | n      | Spectre切り替え                      |
-| `<leader>bd`  | n      | バッファ削除                         |
-| `<leader>.`   | n      | 次のバッファへ                       |
-| `<leader>,`   | n      | 前のバッファへ                       |
-| `<leader>1-9` | n      | バッファ1〜9へ移動                   |
-| `<leader>bv`  | n, v   | 垂直分割                             |
-| `<leader>bh`  | n, v   | 水平分割                             |
-| `<leader>g`   | n      | LazyGit起動                          |
-| `<leader>gp`  | n      | PR一覧表示 (Octo)                    |
-| `<leader>o`   | n      | Oil起動 (フローティング)             |
-| `q`           | n      | Oil終了 (oilバッファ内)              |
-| `<C-s>`       | n      | 変更保存 (oilバッファ内)             |
-| `-`           | n      | 親ディレクトリへ移動 (oilバッファ内) |
-
-Alphaダッシュボードでは、次のバッファローカルキーマップを使用できます。
-
-| キー | モード | 動作                      |
-| ---- | ------ | ------------------------- |
-| `f`  | n      | Telescopeでファイルを検索 |
-| `e`  | n      | Oilをフローティングで起動 |
-| `q`  | n      | Neovimを終了              |
-
-</details>
-
-<details>
-<summary>LSP / 診断</summary>
-
-| キー         | モード | 動作                         |
-| ------------ | ------ | ---------------------------- |
-| `K`          | n      | ホバー表示                   |
-| `gd`         | n      | 定義へジャンプ               |
-| `gr`         | n      | 参照一覧表示                 |
-| `<leader>;`  | n      | ドキュメントシンボル一覧表示 |
-| `<leader>rn` | n      | リネーム                     |
-| `<leader>ca` | n      | コードアクション             |
-| `[d`         | n      | 前の診断へ移動               |
-| `]d`         | n      | 次の診断へ移動               |
-| `<leader>xt` | n      | TODO一覧                     |
-| `<leader>xx` | n      | 診断一覧                     |
-| `<leader>xq` | n      | quickfix一覧                 |
-
-</details>
-
-<details>
-<summary>コメント</summary>
-
-| キー  | モード | 動作                 |
-| ----- | ------ | -------------------- |
-| `gcc` | n      | 行コメントのトグル   |
-| `gc`  | n, v   | 範囲コメントのトグル |
-
-</details>
-
-<details>
-<summary>日本語入力</summary>
-
-| キー    | モード | 動作             |
-| ------- | ------ | ---------------- |
-| `<C-j>` | i, c   | SKKトグル        |
-| `<C-g>` | SKK    | SKK終了          |
-| `q`     | SKK    | カタカナ変換     |
-| `Q`     | SKK    | 半角カタカナ変換 |
-
-</details>
-
-<details>
-<summary>LaTeX (vimtex)</summary>
-
-| キー              | モード | 動作                                   |
-| ----------------- | ------ | -------------------------------------- |
-| `<localleader>ll` | n      | コンパイル開始/停止（continuous mode） |
-| `<localleader>lv` | n      | PDFビューワーを開く（順方向検索）      |
-| `<localleader>le` | n      | コンパイルエラー一覧を表示             |
-| `<localleader>lc` | n      | 中間ファイルを削除                     |
-| `<localleader>lt` | n      | 目次を表示                             |
-| `<localleader>lk` | n      | コンパイルを停止                       |
-
-> **💡 Note:** コンパイルが開始されていないとき、またはコンパイルエラー時は、`<C-s>`でコンパイルを(リ)スタートします。
-
-> **💡 Note:** zathuraでPDFを開いた状態で`Ctrl+Click`すると、クリックした箇所に対応する行へ逆サーチします。
-
-</details>
-
-<details>
-<summary>Notebook / Molten / 文献</summary>
-
-| キー              | モード | 動作                         |
-| ----------------- | ------ | ---------------------------- |
-| `]h / [h`         | n      | Notebookセル移動             |
-| `<localleader>mc` | n      | 現在のセルを実行             |
-| `<localleader>mC` | n      | 現在のセルを実行して次へ移動 |
-| `<localleader>mi` | n      | Molten初期化                 |
-| `<localleader>me` | n      | オペレータを実行             |
-| `<localleader>ml` | n      | 現在行を実行                 |
-| `<localleader>mr` | n      | セルを再実行                 |
-| `<localleader>mv` | v      | ビジュアル選択を実行         |
-| `<localleader>md` | n      | 出力削除                     |
-| `<localleader>mh` | n      | 出力非表示                   |
-| `<localleader>mo` | n      | 出力ウィンドウへ移動         |
-| `<localleader>mn` | n      | 次の出力へ                   |
-| `<localleader>mp` | n      | 前の出力へ                   |
-| `<localleader>mx` | n      | 実行中セルを中断             |
-| `<localleader>mR` | n      | Molten再起動                 |
-| `<leader>ci`      | n      | 引用挿入                     |
-| `<leader>cp`      | n      | 引用情報表示                 |
-| `<leader>co`      | n      | 引用ファイルを開く           |
-| `<leader>cn`      | n      | ノートを開く                 |
-
-</details>
-
-<details>
-<summary>補完 / その他</summary>
-
-| キー         | モード | 動作                                           |
-| ------------ | ------ | ---------------------------------------------- |
-| `<Tab>`      | i      | PUM表示時に次候補へ移動 / リスト階層を深くする |
-| `<S-Tab>`    | i      | PUM表示時に前候補へ移動 / リスト階層を浅くする |
-| `<leader>m,` | n      | 直前に入力したEmmetのプレフィクス              |
-| `<leader>w`  | n      | 単語を直後に入力する括弧系で囲む               |
-| `<leader>W`  | n      | 行を直後に入力する括弧系で囲む                 |
-| `<leader>dq` | n      | 引用符削除                                     |
-| `<leader>cq` | n      | 引用符を直後に入力する文字に変更               |
-| `<leader>rr` | n      | Neovim設定リロード                             |
-
-</details>
-
-## ✨ こだわりポイント
+初回起動時に `lazy.nvim` と `Mason` により、プラグインやLSPサーバが自動でセットアップされます。
+
+## 主要なキーマップ
+
+- `<leader>` と `<localleader>` はどちらもスペースキーに設定しています。
+- レジスタ (`"`) はシステムのクリップボードと共有されます。
+- その他のキーバインドは `<leader>` を押すと表示される `which-key` のガイドから確認できます。
+
+| キー               | モード             | 動作                                                       |
+| :----------------- | :----------------- | :--------------------------------------------------------- |
+| `<C-s>`            | n, i, v            | フォーマット & 保存                                        |
+| `<leader>sq`       | n, v               | フォーマット & 保存 & バッファ削除                         |
+| `<C-g>`            | i, v, c, t         | Escキー（ターミナルではノーマルモードへ移行）              |
+| `<C-j>`            | i, c               | SKK日本語入力のトグル                                      |
+| `dd` / `c`         | n, v               | ブラックホールレジスタへ削除・変更（クリップボードを維持） |
+| `xx` / `<leader>x` | n                  | 行をクリップボードへカット                                 |
+| `p`                | v                  | レジスタを上書きせずに貼り付け                             |
+| `s`                | n, v, o            | Flashによるラベルジャンプ                                  |
+| `<C-\>`            | i, n, t            | ターミナルのトグル                                         |
+| `<leader>ff`       | n                  | ファイル検索（Telescope）                                  |
+| `<leader>fg`       | n                  | 全文検索 / grep（Telescope）                               |
+| `<leader>o`        | n                  | Oil起動（フローティング）                                  |
+| `<leader>g`        | n                  | LazyGit起動                                                |
+| `<localleader>ll`  | n                  | LaTeXコンパイル開始 / 停止（VimTeX）                       |
+| `<localleader>mc`  | n                  | Notebookの現在セルを実行（Molten）                         |
+| `;`                | i / かなモードオン | SKKのSticky Shift（Skkeleton）                             |
+
+## こだわりポイント
 
 ### SKKモード表示
 
-SKKの入力モードをステータスラインに表示する。
+SKKの入力モードをステータスラインに表示します。
 
 ![demo-skk](./assets/nvim-skk.gif)
+
+_※ 旧UIで撮影した動作イメージです（現在の最新環境でも同様に動作します）。_
 
 | モード           | 表示 |
 | ---------------- | ---- |
@@ -462,78 +112,61 @@ SKKの入力モードをステータスラインに表示する。
 
 ### ダッシュボード
 
-Neovimを起動するたびに、「ひぐらしのなく頃に」より、**園崎 魅音**ちゃんのアスキーアートとセリフが出迎えてくれる。
-
-<div align="center"><h5>私の初恋の娘です</h5></div>
+Neovimを起動するたびに、「ひぐらしのなく頃に」より、**園崎 魅音**ちゃんのアスキーアートとセリフが出迎えてくれます。
 
 ![dashboard](./assets/dashboard.png)
 
-> 『よーし、頑張ってこー！無理しすぎんなよ？......ふふ、なんかそうやって頑張ってるの、見てるといいなって思うんだ。』
-
-<div align="center"><h4>ぜひお嫁さんになっていただきたい。</h4></div>
+> 私の初恋の娘です。
+> ぜひお嫁さんになっていただきたい。
 
 <details>
 <summary>点字アスキーアートの作り方</summary>
 
-[こちら](https://lazesoftware.com/ja/tool/brailleaagen/)のサイトで作成しました。
+[Braille ASCII Art Generator](https://lazesoftware.com/ja/tool/brailleaagen/) で作成しました。
 
 1. 点字AAにしたい画像を用意
-    - ほっぺの赤らみが認識されずらいようなので、濃い灰色で塗っておき、つやを白で塗っておきましょう。
-    - 細かい影はAAでは変に目立つので、髪の色などは一定にしておきます。
-    - また、背景もそのままAAになると魅音ちゃんが目立たないので、背景は白で塗り潰しておきます。
-2. 上記のリンクにアクセスし、`画像から`を選択し、`拡大縮小`の割合を30%ほどに、`詳細設定`を開き`ネガポジ反転する`にチェックを入れ、`実行`ボタンを押す。
-    - フォントサイズを実際のフォントサイズに調整し、黒背景にすると見やすいです。(この`結果`のテキストブロックの大きさも調整できます。)
-3. `クリップボードにコピー`ボタンを押し、`lua/plugins/alpha.lua`の`header_art`に代入。
-    - セリフが見えるように、多少上下をカットするのがベスト。
+    - ほっぺの赤らみは認識されづらいため、濃い灰色で塗り、つやを白で塗っておきます。
+    - 細かい影はAAでは不自然に目立つため、髪の色などは均一にしておきます。
+    - 背景がそのままAAになると魅音ちゃんが埋もれるため、背景は白で塗り潰しておきます。
+2. サイトにアクセスして `画像から` を選択し、`拡大縮小` を30%ほどに設定します。
+    - `詳細設定` を開いて `ネガポジ反転する` にチェックを入れ、`実行` ボタンを押します。
+    - フォントサイズを実際の環境に合わせ、黒背景にすると見やすくなります（結果のテキストブロックの大きさも調整可能です）。
+3. `クリップボードにコピー` ボタンを押して、`lua/plugins/alpha.lua` の `header_art` に代入します。
+    - セリフが見えるように、上下を多少カットするのがベストです。
 
 ![dashboard-making](./assets/dashboard-making-figure.png)
 
-> 魅音ちゃんの画像は[コチラ](https://x.com/5sVzDwTrW9kzYjs/status/1810690455992205717)
+> 魅音ちゃんの画像は[コチラ](https://x.com/5sVzDwTrW9kzYjs/status/1810690455992205717)から引用しました。
 
 </details>
 
 ### 通知メッセージ
 
-> **💡 Note:** カスタム通知はコピー・ペースト・カット・デリートのみに対応しています。
-
-操作に応じて、アニメキャラクターたちからランダムに通知が届く。
-登場作品は、「コードギアス」、「蒼穹のファフナー」、「青ブタ」、「艦これ」、「チェンソーマン」、「攻殻機動隊 S.A.C.」。
+コピー・ペースト・カット・デリートの操作に応じて、アニメキャラクターたちからランダムに通知が届きます。
+登場作品は、「コードギアス」、「蒼穹のファフナー」、「青ブタ」、「艦これ」、「チェンソーマン」、「攻殻機動隊 S.A.C.」です。
+メッセージは `lua/data/messages.lua` から自由に変更できます。
 
 #### お気に入りのメッセージたち
 
-![nvim-notigy](assets/nvim-notify.png)
+![nvim-notify](./assets/nvim-notify.png)
 
-> **💡 Note:** `%s`は、`n行`に置き換えてください。<操作した行数+"行">のプレースホルダーです。
+_※ 旧UIで撮影したイメージです（通知の挙動・メッセージ内容は最新と同じです）。_
 
-| 操作     | キャラクター            | メッセージ                                                                                                                |
-| -------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| コピー   | 真矢 (蒼穹のファフナー) | おてつだい！<br>%s分のコピー、私も手伝ったよ。...一緒にやると、ちょっと楽しいね。                                         |
-| ペースト | 吹雪 (艦これ)           | おまたせしましたっ！<br>%s貼りつけました！えへへ、...上手くいったかな？吹雪、もうちょっと自信ついちゃいそうです！         |
-| カット   | パワ子 (チェンソーマン) | さあ、続けなさい<br>%sをブチっと切ったのじゃ！はーっはっはっ！我が手にかかれば何でも消えるのじゃ！...で、これどうすんの？ |
-| デリート | タチコマ (攻機SAC)      | 切り取りましたー！<br>%sを切り取りました！ いったんこっちに持ってきておきますね。……あれ？ これ、どこに運ぶんでしたっけ？  |
+| 操作     | キャラクター            | メッセージ                                                                                                                 |
+| -------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| コピー   | 真矢 (蒼穹のファフナー) | おてつだい！<br>3行分のコピー、私も手伝ったよ。...一緒にやると、ちょっと楽しいね。                                         |
+| ペースト | 吹雪 (艦これ)           | おまたせしましたっ！<br>3行貼りつけました！えへへ、...上手くいったかな？吹雪、もうちょっと自信ついちゃいそうです！         |
+| カット   | パワ子 (チェンソーマン) | さあ、続けなさい<br>3行をブチっと切ったのじゃ！はーっはっはっ！我が手にかかれば何でも消えるのじゃ！...で、これどうすんの？ |
+| デリート | タチコマ (攻殻S.A.C.)   | 切り取りましたー！<br>3行を切り取りました！ いったんこっちに持ってきておきますね。……あれ？ これ、どこに運ぶんでしたっけ？  |
 
-<div align="center"><h4>尊い。尊すぎるよ。</h4></div>
-
-<details>
-<summary>メッセージの変更方法</summary>
-
-- メッセージを編集したい場合は`lua/data/messages.lua`を変更してください。
-
-```lua
-    {
-        title = "[人名] タイトル",
-        message = "メッセージ",
-        -- %sで<n行>が埋め込まれます。
-    },
-```
-
-</details>
+> 尊い。尊すぎるよ。
 
 ### ステータスライン
 
-ファイルの保存状態に応じて、ガンダムの名言をオマージュしたメッセージが表示される。
+ファイルの保存状態に応じて、ガンダムの名言をオマージュしたメッセージが表示されます。
+ステータスメッセージは `lua/plugins/lualine.lua` から変更できます。
 
-![lualine](assets/lualine.png)
+![lualine](./assets/lualine.png)
 
 | 状態     | キャラクター                          | メッセージ                           |
 | -------- | ------------------------------------- | ------------------------------------ |
@@ -544,51 +177,15 @@ Neovimを起動するたびに、「ひぐらしのなく頃に」より、**園
 > 「当たらなければどうということはない！」(シャア・アズナブル / 機動戦士ガンダム 第2話「ガンダム破壊命令」)\
 > 「そんな大人、修正してやる！」(カミーユ・ビダン / 機動戦士Zガンダム 第13話「シャトル発進」)
 
-<div align="center"><h4>私が思いついたのはこの程度ですが、非常に満足しています</h4></div>
-
-<details>
-<summary>ステータスメッセージの変更方法</summary>
-
-- ステータスメッセージを編集したい場合は、`lua/plugins/lualine.lua`の`lualine_c`テーブルの部分を変更してください。
-
-```lua
-        lualine_c = {
-            {
-                function()
-                    if vim.bo.buftype == "terminal" then
-                        return ""
-                    end
-                    local ft = vim.bo.filetype
-                    if ft == "alpha" then
-                        return ""
-                    end
-
-                    if vim.bo.modified then
-                        return "<未保存のときのメッセージ>"
-                    else
-                        return "<保存済みのときのメッセージ>"
-                    end
-                end,
-                color = nil,
-            },
-        },
-
-```
-
-</details>
+> 私が思いついたのはこの程度ですが、非常に満足しています。
 
 ### Hyperとの連携
 
-mdファイルを編集していて、`:MarkdownPreview`コマンドを実行すると、`markdown-preview.nvim`により、ローカルサーバのURLがクリップボードへ送信されます。
-
-> タチコマから報告 (通知) が来ます。えっへん！
-
-私が実装した[Webview機能内蔵Hyper](https://github.com/Samemaru07/hyper-webview-fork/tree/main)を用いれば、ペインを分割して、そのURLを`echo`しクリックすると、わざわざブラウザを隣に並べなくても、簡単にリアルタイム同期を実装することができます！
+Markdown編集中に `:MarkdownPreview` を実行すると、ローカルサーバのURLがクリップボードにコピーされます（タチコマからも報告（通知）が届きます。えっへん！）。
+自作の [Webview機能内蔵Hyper](https://github.com/Samemaru07/hyper-webview-fork/tree/main) と組み合わせれば、分割したペイン上でそのままプレビューのリアルタイム同期が可能です。
 
 ![hyper-webview](./assets/hyper-webview.png)
 
-> Webのコーディング支援AIをよく使う方にとっては、ページの切り替えなどの手間が減るかもしれません！
-
-## 📄 ライセンス
+## ライセンス
 
 このプロジェクトは[MITライセンス](./LICENSE)のもとで公開されています。
