@@ -3,6 +3,8 @@ return {
 	lazy = false,
 	tag = "v2.18",
 	init = function()
+		-- TeXの折り畳みをvimtexに任せるために有効にする
+		vim.g.vimtex_fold_enabled = 1
 		vim.g.vimtex_view_method = "zathura"
 		vim.g.vimtex_compiler_method = "latexmk"
 		vim.g.vimtex_compiler_latexmk_engines = { _ = "-lualatex" }
