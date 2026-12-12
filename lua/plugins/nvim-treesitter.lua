@@ -43,15 +43,17 @@ return {
 		vim.api.nvim_create_autocmd("FileType", {
 			pattern = filetypes,
 			callback = function()
+				-- TeXの構文・折り畳み・インデントはvimtexが担当するため、treesitterの設定を適用しない
+				if vim.bo.filetype == "tex" then
+					return
+				end
+
 				vim.treesitter.start()
 				vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 				vim.wo.foldmethod = "expr"
 				vim.wo.foldenable = true
 				vim.wo.foldlevel = 99
-				-- TeXのインデントはvimtexが担当しているため、treesitterのindentexprで上書きしない
-				if vim.bo.filetype ~= "tex" then
-					vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-				end
+				vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 			end,
 		})
 	end,
