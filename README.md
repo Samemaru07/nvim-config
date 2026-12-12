@@ -185,4 +185,4 @@ Markdown編集中に `:MarkdownPreview` を実行すると、ローカルサー�
 
 ## ライセンス
 
-このプロジェクトは[MITライセンス](./LICENSE)のもとで公開されています。
+[MIT License](./LICENSE)
