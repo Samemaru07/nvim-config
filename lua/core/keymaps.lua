@@ -47,7 +47,8 @@ local function format_and_save(on_complete)
 	local bufnr = vim.api.nvim_get_current_buf()
 	local conform = require("conform")
 
-	conform.format({ quiet = true, bufnr = bufnr }, function(err)
+	-- latexindentは処理が遅く、既定の1000msを超えることがるため、タイムアウトを伸ばす
+	conform.format({ quiet = true, bufnr = bufnr, timeout_ms = 5000 }, function(err)
 		vim.schedule(function()
 			if not vim.api.nvim_buf_is_valid(bufnr) then
 				return
