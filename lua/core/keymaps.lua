@@ -358,3 +358,7 @@ map("n", "D", '"_D', opts)
 
 -- 検索ハイライトの削除
 map({ "n" }, "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
+
+-- インサートモードと同時にかなオン
+vim.keymap.set("n", "<leader>i", "i<Plug>(skkeleton-enable)", { remap = true })
+vim.keymap.set("n", "<leader>a", "a<Plug>(skkeleton-enable)", { remap = true })
