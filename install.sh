@@ -56,12 +56,6 @@ python -m venv "$nvim_venv"
 	ipykernel \
 	nbformat
 
-if [[ ! -f "$HOME/.skk/SKK-JISYO.L" ]]; then
-	mkdir -p "$HOME/.skk"
-	curl -fsSLo "$HOME/.skk/SKK-JISYO.L" \
-		https://raw.githubusercontent.com/skk-dev/dict/master/SKK-JISYO.L
-fi
-
 if grep -qi microsoft /proc/version 2>/dev/null; then
 	archive="$(mktemp --suffix=.zip)"
 	trap 'rm -f "$archive"' EXIT

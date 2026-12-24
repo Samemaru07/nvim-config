@@ -4,9 +4,6 @@ return {
 	dependencies = { "rafamadriz/friendly-snippets", "moyiz/blink-emoji.nvim", "L3MON4D3/LuaSnip" },
 	event = "InsertEnter",
 	opts = {
-		enabled = function()
-			return not vim.b.skkeleton_active
-		end,
 		keymap = {
 			preset = "enter",
 			["<Tab>"] = { "select_next", "snippet_forward", "fallback" },

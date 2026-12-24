@@ -1,16 +1,3 @@
-local function skkeleton_mode()
-	local mode = vim.fn["skkeleton#mode"]()
-	if mode == "hira" then
-		return "[あ]"
-	elseif mode == "kata" then
-		return "[ア]"
-	elseif mode == "hankata" then
-		return "[ｱ]"
-	else
-		return "[A]"
-	end
-end
-
 local function is_ui_buffer()
 	return vim.bo.filetype == "alpha" or vim.bo.filetype == "oil"
 end
@@ -138,15 +125,6 @@ return {
 						return is_regular_buffer()
 					end,
 					color = { fg = "#000000", bg = "#778899" },
-				},
-				{
-					skkeleton_mode,
-					cond = function()
-						return is_nonterminal_buffer()
-					end,
-					color = { fg = "#000000", bg = "#5f676f" },
-					padding = { left = 1, right = 1 },
-					separator = { fg = "#ffffff", left = "" },
 				},
 				{
 					"filetype",

@@ -9,7 +9,7 @@
 - **カラースキーム**: [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim) ベースの落ち着いた配色
 - **プラグイン管理**: [lazy.nvim](https://github.com/folke/lazy.nvim) と [Mason](https://github.com/williamboman/mason.nvim) によるプラグイン・LSP・フォーマッタの自動セットアップ
 - **言語サポート**: Lua、Python、C、Web系、Bash、LaTeX、PHP、SQL、QMLなどのLSP・自動整形に対応
-- **執筆・研究環境**: [VimTeX](https://github.com/lervag/vimtex)・[Molten](https://github.com/benlubas/molten-nvim)・[skkeleton](https://github.com/vim-skk/skkeleton) によるLaTeX執筆、Jupyter実行、快適なSKK日本語入力
+- **執筆・研究環境**: [VimTeX](https://github.com/lervag/vimtex)・[Molten](https://github.com/benlubas/molten-nvim) によるLaTeX執筆、Jupyter実行
 - **自作スニペット**: LaTeX・BibTeX向けの入力補助を収録
 - **高速な検索・移動**: [Telescope](https://github.com/nvim-telescope/telescope.nvim) と [Flash](https://github.com/folke/flash.nvim) によるファイル検索・カーソル移動
 - **キャラクター演出**: 起動画面のダッシュボード、編集操作ごとの通知、保存状態に応じたステータスライン表示など、アニメキャラが開発をサポート
@@ -45,7 +45,7 @@ git clone https://github.com/Samemaru07/nvim-config ~/.config/nvim
 
 ### 2. 依存パッケージの導入
 
-Neovim・Treesitter・LaTeX・Jupyter・SKKに必要なパッケージや補助ファイルを一括導入します（WSL環境では `win32yank.exe` も展開されます）。
+Neovim・Treesitter・LaTeX・Jupyterに必要なパッケージや補助ファイルを一括導入します（WSL環境では `win32yank.exe` も展開されます）。
 
 ```bash
 ~/.config/nvim/install.sh
@@ -87,25 +87,8 @@ nvim
 | `<leader>g`        | n                    | LazyGit起動                                                |
 | `<localleader>ll`  | n                    | LaTeXコンパイル開始 / 停止（VimTeX）                       |
 | `<localleader>mc`  | n                    | Notebookの現在セルを実行（Molten）                         |
-| `<C-j>`            | i, c                 | SKK日本語入力のトグル                                      |
-| `;`                | i（SKKかなモード時） | Sticky Shift（Skkeleton）                                  |
 
 ## こだわりポイント
-
-### SKKモード表示
-
-SKKの入力モードをステータスラインに表示します。
-
-![demo-skk](./assets/nvim-skk.gif)
-
-_※ 旧UIで撮影した動作イメージです（現在の最新環境でも同様に動作します）。_
-
-| モード           | 表示 |
-| ---------------- | ---- |
-| 英語入力         | [A]  |
-| ひらがな入力     | [あ] |
-| カタカナ入力     | [ア] |
-| 半角カタカナ入力 | [ｱ]  |
 
 ### ダッシュボード
 

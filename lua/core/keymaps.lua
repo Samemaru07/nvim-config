@@ -256,29 +256,6 @@ map({ "n", "v" }, "<leader><Down>", ":m .+1<CR>==", opts)
 map("v", "<leader><Up>", ":m '<-2<CR>gv=gv", opts)
 map("v", "<leader><Down>", ":m '>+1<CR>gv=gv", opts)
 
--- SKK
-vim.api.nvim_create_autocmd("User", {
-	pattern = "skkeleton-initialize-pre",
-	callback = function()
-		vim.fn["skkeleton#register_keymap"]("input", "q", "katakana")
-		vim.fn["skkeleton#register_keymap"]("input", "Q", "hankatakana")
-		vim.fn["skkeleton#register_keymap"]("input", "<C-j>", "disable")
-		vim.fn["skkeleton#register_keymap"]("input", "<C-g>", "escape")
-		vim.fn["skkeleton#register_keymap"]("henkan", "<C-g>", "escape")
-	end,
-})
-
--- SKK有効時、blink.cmpの補完ウィンドウが開いたまま残り続けるバグの対策
--- (skkeletonが補完テキストの変化をblink.cmpに正しく伝えられず、自動で閉じないため)
-vim.api.nvim_create_autocmd("User", {
-	pattern = "skkeleton-enable-pre",
-	callback = function()
-		require("blink.cmp").hide()
-	end,
-})
-
-map({ "i", "c" }, "<C-j>", [[<Plug>(skkeleton-toggle)]], { remap = true })
-
 -- nvim-surround
 map("n", "<leader>w", "ysiw", { remap = true, desc = "Surround Word" })
 map("n", "<leader>W", "yss", { remap = true, desc = "Surround Line" })
@@ -358,7 +335,3 @@ map("n", "D", '"_D', opts)
 
 -- 検索ハイライトの削除
 map({ "n" }, "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
-
--- インサートモードと同時にかなオン
-vim.keymap.set("n", "<leader>i", "i<Plug>(skkeleton-enable)", { remap = true })
-vim.keymap.set("n", "<leader>a", "a<Plug>(skkeleton-enable)", { remap = true })

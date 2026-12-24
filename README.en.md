@@ -9,7 +9,7 @@
 - **Colorscheme**: A calm palette based on [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim)
 - **Plugin management**: Automatic setup of plugins, LSP servers, and formatters with [lazy.nvim](https://github.com/folke/lazy.nvim) and [Mason](https://github.com/williamboman/mason.nvim)
 - **Language support**: LSP and formatting for Lua, Python, C, web languages, Bash, LaTeX, PHP, SQL, QML, and more
-- **Writing and research**: LaTeX, Jupyter execution, and comfortable Japanese SKK input with [VimTeX](https://github.com/lervag/vimtex), [Molten](https://github.com/benlubas/molten-nvim), and [skkeleton](https://github.com/vim-skk/skkeleton)
+- **Writing and research**: LaTeX and Jupyter execution with [VimTeX](https://github.com/lervag/vimtex) and [Molten](https://github.com/benlubas/molten-nvim)
 - **Custom snippets**: Input helpers for LaTeX and BibTeX
 - **Fast search and navigation**: Find files and jump through text with [Telescope](https://github.com/nvim-telescope/telescope.nvim) and [Flash](https://github.com/folke/flash.nvim)
 - **Character touches**: Anime characters add personality to development with the startup dashboard, notifications for editing actions, and status-line messages based on save state
@@ -45,7 +45,7 @@ git clone https://github.com/Samemaru07/nvim-config ~/.config/nvim
 
 ### 2. Install dependencies
 
-Install the packages and auxiliary files required for Neovim, Treesitter, LaTeX, Jupyter, and SKK. On WSL, `win32yank.exe` is also extracted automatically.
+Install the packages and auxiliary files required for Neovim, Treesitter, LaTeX, and Jupyter. On WSL, `win32yank.exe` is also extracted automatically.
 
 ```bash
 ~/.config/nvim/install.sh
@@ -88,25 +88,8 @@ On first launch, `lazy.nvim` and `Mason` automatically set up plugins and LSP se
 | `<leader>g`        | n                    | Launch LazyGit                                           |
 | `<localleader>ll`  | n                    | Start / stop LaTeX compilation (VimTeX)                  |
 | `<localleader>mc`  | n                    | Execute the current Notebook cell (Molten)               |
-| `<C-j>`            | i, c                 | Toggle Japanese SKK input                                |
-| `;`                | i (SKK hiragana mode) | Sticky Shift (skkeleton)                                 |
 
 ## Special Touches
-
-### SKK Mode Display
-
-The current SKK input mode is displayed in the status line.
-
-![demo-skk](./assets/nvim-skk.gif)
-
-_Note: This is a demonstration captured with the old UI. It works the same way in the current setup._
-
-| Mode                 | Display |
-| -------------------- | ------- |
-| English input        | [A]     |
-| Hiragana input       | [あ]    |
-| Katakana input       | [ア]    |
-| Half-width Katakana  | [ｱ]     |
 
 ### Dashboard
 
