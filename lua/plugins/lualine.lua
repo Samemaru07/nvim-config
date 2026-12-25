@@ -10,156 +10,188 @@ local function is_regular_buffer()
 	return vim.bo.buftype == "" and not is_ui_buffer()
 end
 
+local root_patterns = { ".git", "lua", "package.json", "Makefile", "Cargo.toml", "go.mod", "pyproject.toml" }
+
+local function get_cwd()
+	return vim.uv.fs_realpath(vim.uv.cwd() or vim.fn.getcwd()) or (vim.uv.cwd() or vim.fn.getcwd())
+end
+
+local function get_root()
+	local path = vim.api.nvim_buf_get_name(0)
+	local root = path ~= "" and vim.fs.root(path, root_patterns) or nil
+	return root and (vim.uv.fs_realpath(root) or root) or get_cwd()
+end
+
+local function root_dir()
+	local function get()
+		local root = get_root()
+		if root ~= get_cwd() then
+			return vim.fs.basename(root)
+		end
+	end
+
+	return {
+		function()
+			local name = get()
+			return name and ("󱉭 " .. name) or ""
+		end,
+		cond = function()
+			return is_regular_buffer() and get() ~= nil
+		end,
+		color = { fg = "#778899" },
+	}
+end
+
+local function pretty_path(self)
+	local path = vim.fn.expand("%:p")
+	if path == "" then
+		return ""
+	end
+
+	path = vim.fn.fnamemodify(path, ":.")
+	local dir = vim.fn.fnamemodify(path, ":h")
+	local filename = vim.fn.fnamemodify(path, ":t")
+	local sep = package.config:sub(1, 1)
+	local dir_part = dir ~= "." and (dir .. sep) or ""
+
+	local section = self and self.options and self.options.section or "c"
+	local normal_hl = "lualine_" .. section .. "_normal"
+	local file_hl = vim.bo.modified and "MatchParen" or "Bold"
+	local result = dir_part .. "%#" .. file_hl .. "#" .. filename .. "%#" .. normal_hl .. "#"
+
+	if vim.bo.readonly or not vim.bo.modifiable then
+		result = result .. " 󰌾 "
+	end
+	return result
+end
+
+local mode_colors = {
+	n = "#7e9cd8",
+	i = "#98bb6c",
+	v = "#957fb8",
+	V = "#957fb8",
+	["\22"] = "#957fb8",
+	R = "#e46876",
+	c = "#e6c384",
+}
+
+local function mode_color()
+	local mode = vim.api.nvim_get_mode().mode
+	return { fg = "#1f1f28", bg = mode_colors[mode] or "#727169", gui = "bold" }
+end
+
+local sub_color = { fg = "#dcd7ba", bg = "#54546d" }
+local progress_color = { fg = "#dcd7ba", bg = "#727169" }
+
 return {
 	"nvim-lualine/lualine.nvim",
 	event = "VeryLazy",
-	dependencies = { "nvim-tree/nvim-web-devicons" }, -- VeryLazyイベントが発火して，lualineのdependenciesのopts→setupを読み込み，その後lualine自身のopts→setupを読み込む
+	dependencies = { "nvim-tree/nvim-web-devicons" },
 	opts = {
 		options = {
 			theme = "kanagawa",
 			globalstatus = true,
 			disabled_filetypes = { "alpha" },
+			component_separators = { left = "\u{e0b1}", right = "\u{e0b3}" },
+			section_separators = { left = "\u{e0b0}", right = "\u{e0b2}" },
+			refresh = {
+				events = {
+					"WinEnter",
+					"BufEnter",
+					"BufWritePost",
+					"SessionLoadPost",
+					"FileChangedShellPost",
+					"VimResized",
+					"Filetype",
+					"CursorMoved",
+					"CursorMovedI",
+					"ModeChanged",
+					"RecordingEnter",
+					"RecordingLeave",
+				},
+			},
 		},
 		sections = {
 			lualine_a = {
 				{
-					"noice",
-					cond = function()
-						return is_nonterminal_buffer()
-					end,
-				},
-				{
-					function()
-						if vim.bo.buftype == "terminal" then
-							local m = vim.api.nvim_get_mode().mode
-							if m == "t" then
-								return "ターミナル -- TERMINAL --"
-							else
-								return "ターミナル -- TERMINAL-NORMAL --"
-							end
-						end
-						return ""
-					end,
-					color = function()
-						if vim.bo.buftype == "terminal" then
-							local m = vim.api.nvim_get_mode().mode
-							if m == "t" then
-								return { fg = "#000000", bg = "#d19a66" }
-							else
-								return { fg = "#000000", bg = "#61afef" }
-							end
-						end
-						return nil
-					end,
-					separator = { right = "" },
+					"mode",
+					separator = { right = "\u{e0b0}" },
+					cond = is_nonterminal_buffer,
+					color = mode_color,
 				},
 			},
 			lualine_b = {
 				{
-					"mode",
-					cond = function()
-						return is_nonterminal_buffer()
-					end,
-					color = function()
-						local mode_colors = {
-							n = { fg = "#000000", bg = "#89b4fa" },
-							i = { fg = "#000000", bg = "#a6e3a1" },
-							v = { fg = "#000000", bg = "#cba6f7" },
-							V = { fg = "#000000", bg = "#cba6f7" },
-							["\22"] = { fg = "#000000", bg = "#cba6f7" },
-							R = { fg = "#000000", bg = "#f38ba8" },
-							c = { fg = "#000000", bg = "#f9e2af" },
-						}
-						local m = vim.api.nvim_get_mode().mode
-						return mode_colors[m] or { fg = "#000000", bg = "#708090" }
-					end,
-					separator = { right = "" },
-				},
-				{
 					"branch",
-					cond = function()
-						return is_nonterminal_buffer()
-					end,
-					color = { fg = "#000000", bg = "#778899" },
-					separator = { right = "" },
+					separator = { right = "\u{e0b0}" },
+					cond = is_nonterminal_buffer,
+					color = sub_color,
 				},
 			},
 			lualine_c = {
+				root_dir(),
 				{
-					function()
-						if vim.bo.buftype == "terminal" then
-							return ""
-						end
-						if is_ui_buffer() then
-							return ""
-						end
-						if vim.bo.modified then
-							return "そんなファイル、保存してやる！！"
-						else
-							return "保存しておけばどうということはない！"
-						end
-					end,
-					color = nil,
+					"filetype",
+					cond = is_regular_buffer,
+					icon_only = true,
+					separator = "",
+					padding = { left = 1, right = 0 },
+				},
+				{
+					pretty_path,
+					cond = is_regular_buffer,
 				},
 			},
 			lualine_x = {
 				{
 					function()
-						return ""
+						return "󰑋 " .. vim.fn.reg_recording()
 					end,
+					cond = function()
+						return vim.fn.reg_recording() ~= ""
+					end,
+					color = { fg = "#f38ba8", gui = "bold" },
+				},
+				{
+					"diagnostics",
+					cond = is_regular_buffer,
+					symbols = {
+						error = "\u{f057} ",
+						warn = "\u{f071} ",
+						hint = "\u{f0eb} ",
+						info = "\u{f05a} ",
+					},
+				},
+				{
+					"diff",
+					cond = is_regular_buffer,
+					symbols = { added = "\u{f0fe} ", modified = "\u{f14b} ", removed = "\u{f146} " },
+					source = function()
+						local s = vim.b.gitsigns_status_dict
+						return s and { added = s.added, modified = s.changed, removed = s.removed } or nil
+					end,
+				},
+				{
+					"filetype",
+					cond = is_regular_buffer,
 				},
 			},
 			lualine_y = {
 				{
 					"progress",
-					cond = function()
-						return is_nonterminal_buffer()
-					end,
-					color = { fg = "#000000", bg = "#778899" },
+					cond = is_nonterminal_buffer,
+					color = progress_color,
+					separator = { left = "\u{e0b2}" },
 				},
 			},
 			lualine_z = {
 				{
 					"location",
-					cond = function()
-						return is_regular_buffer()
-					end,
-					color = { fg = "#000000", bg = "#778899" },
-				},
-				{
-					"filetype",
-					cond = function()
-						return is_regular_buffer()
-					end,
-					colored = true,
-					padding = { left = 1, right = 1 },
-					color = { fg = "#000000", bg = "#708090" },
-					separator = { left = "" },
-				},
-				{
-					"encoding",
-					cond = function()
-						return is_regular_buffer()
-					end,
-					padding = { left = 1, right = 1 },
-					color = { fg = "#000000", bg = "#708090" },
-					separator = { left = "" },
+					cond = is_regular_buffer,
+					color = sub_color,
+					separator = { left = "\u{e0b2}" },
 				},
 			},
-		},
-		inactive_sections = {
-			lualine_a = {},
-			lualine_b = {},
-			lualine_c = {
-				{
-					function()
-						return ""
-					end,
-				},
-			},
-			lualine_x = {},
-			lualine_y = {},
-			lualine_z = {},
 		},
 	},
 }
