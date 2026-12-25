@@ -27,15 +27,6 @@ return {
 			end,
 		})
 
-		vim.lsp.config("emmet_ls", {
-			filetypes = {
-				"html",
-				"css",
-				"javascriptreact",
-				"typescriptreact",
-			},
-		})
-
 		vim.lsp.config("tailwindcss", {
 			filetypes = {
 				"html",

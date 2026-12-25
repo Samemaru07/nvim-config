@@ -8,6 +8,9 @@ return {
 	opts = {
 		-- サーバ名
 		-- 補完・診断・定義ジャンプ・参照検索・ホバー・リネーム・コードアクションを提供してくれる
+		automatic_enable = {
+			exclude = { "emmet_ls" },
+		},
 		ensure_installed = {
 			"lua_ls",
 			"pyright",
@@ -18,7 +21,6 @@ return {
 			"cssls",
 			"ts_ls",
 			"bashls",
-			"emmet_ls",
 			"tailwindcss",
 			"intelephense",
 			"sqlls",
