@@ -4,6 +4,8 @@ return {
 	event = { "BufReadPre", "BufNewFile" },
 	build = ":TSUpdate",
 	config = function()
+		local web_filetypes = require("core.filetypes").web
+
 		local parsers = {
 			"lua",
 			"python",
@@ -27,16 +29,11 @@ return {
 			"c",
 			"tex",
 			"markdown",
-			"html",
-			"css",
-			"typescript",
-			"typescriptreact",
-			"javascript",
-			"javascriptreact",
 			"sh",
 			"php",
 			"sql",
 		}
+		vim.list_extend(filetypes, web_filetypes.all)
 
 		require("nvim-treesitter").install(parsers)
 

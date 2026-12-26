@@ -59,41 +59,23 @@
 - キーマップとコアオプションが再読み込みされる
 - プラグイン設定との責務境界が明確になる
 
-## 残りのステップ
-
-優先順は以下の通り。
-
 ### 4. 重複表現とハードコードを共通化する
 
-設定を調査し、繰り返し使われるパスやファイルタイプを共通モジュールへ移す。
-
-主な対象:
-
-- `lua/plugins/lualine.lua`
-  - `vim.uv.cwd()`の重複呼び出しを避ける
-- `lua/plugins/conform.lua`
-  - `~/.config/nvim/pint.json`を`vim.fn.stdpath("config") .. "/pint.json"`へ変更する
-- ファイルタイプ一覧
-  - Treesitter
-  - Conform
-  - nvim-lint
-  - Blink補完
-  - LSP設定
-- プロジェクトルート候補
-  - lualineのルートパターン
-  - pyrightのルート候補
-
-実装方針:
-
-- 共通モジュールは使用箇所が十分あるものだけに限定する
-- 単なる定数の移動だけでなく、責務と更新頻度が近い設定をまとめる
-- 環境固有の絶対パスを避ける
+- lualineのcwd取得で`vim.uv.cwd()`を一度だけ呼び出す
+- Pint設定のパスを`vim.fn.stdpath("config")`から構築
+- Treesitter・Conform・Blink・LSPで共有するWeb系filetypeを`lua/core/filetypes.lua`へ集約
+- lualineとpyrightのroot候補を`lua/core/project.lua`へ集約
+- nvim-lintのfiletypeは固有設定として維持
 
 完了時の確認項目:
 
-- 設定場所を変更してもPint設定を正しく参照できる
-- ファイルタイプごとのフォーマット・Lint・補完・構文解析が維持される
-- 重複したルート検出ロジックが必要以上に残らない
+- Pint設定をNeovim設定ディレクトリから参照できる
+- filetypeごとのフォーマット・補完・構文解析が維持される
+- lualineとpyrightのroot検出が維持される
+
+## 残りのステップ
+
+優先順は以下の通り。
 
 ### 5. alphaのヘッダーアートを分離する
 
@@ -126,7 +108,6 @@
 
 ## 推奨する実施順
 
-1. 重複表現とハードコードの共通化
-2. alphaのヘッダーアート分離
+1. alphaのヘッダーアート分離
 
 各ステップの完了後は、関連する設定をヘッドレスモードで読み込む確認と、Lua構文チェックを行う。
