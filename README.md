@@ -6,13 +6,13 @@
 
 ## 特徴
 
-- **カラースキーム**: [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim) ベースの落ち着いた配色
+- **カラースキーム**: [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim)
 - **プラグイン管理**: [lazy.nvim](https://github.com/folke/lazy.nvim) と [Mason](https://github.com/williamboman/mason.nvim) によるプラグイン・LSP・フォーマッタの自動セットアップ
-- **言語サポート**: Lua、Python、C、Web系、Bash、LaTeX、PHP、SQL、QMLなどのLSP・自動整形に対応
-- **執筆・研究環境**: [VimTeX](https://github.com/lervag/vimtex)・[Molten](https://github.com/benlubas/molten-nvim) によるLaTeX執筆、Jupyter実行
-- **自作スニペット**: LaTeX・BibTeX向けの入力補助を収録
-- **高速な検索・移動**: [Telescope](https://github.com/nvim-telescope/telescope.nvim) と [Flash](https://github.com/folke/flash.nvim) によるファイル検索・カーソル移動
-- **キャラクター演出**: 起動画面のダッシュボード、編集操作ごとの通知、保存状態に応じたステータスライン表示など、アニメキャラが開発をサポート
+- **言語サポート**: Lua、Python、C、Web系、Bash、LaTeX、PHP、SQL、QML（LSP・自動整形対応）
+- **執筆・研究環境**: [VimTeX](https://github.com/lervag/vimtex)・[Molten](https://github.com/benlubas/molten-nvim)
+- **自作スニペット**: LaTeX・BibTeX向け
+- **検索・移動**: [Telescope](https://github.com/nvim-telescope/telescope.nvim)・[Flash](https://github.com/folke/flash.nvim)
+- **キャラクター演出**: ダッシュボードでの出迎え、編集操作ごとの通知メッセージ
 
 ## 前提条件
 
@@ -21,15 +21,11 @@
 
 ## ディレクトリ構成
 
-```
+```text
 nvim/
     ├ init.lua              # エントリーポイント
     ├ lazy-lock.json        # プラグインのロックファイル
-    ├ formatters/           # フォーマッタ設定
-    │   ├ .clang-format     # C系言語用
-    │   ├ pint.json         # PHP用
-    │   ├ prettier.json     # HTML/CSS/JS/TS/JSON/Markdown用
-    │   └ stylua.toml       # Lua用
+    ├ formatters/           # 各言語用の共通フォーマッタ設定
     ├ lua/
     │   ├ core/             # オプション・キーマップ・オートコマンド
     │   ├ plugins/          # プラグイン設定 (lazy.nvim)
@@ -38,8 +34,6 @@ nvim/
     └ .github/
         └ assets/           # README用画像
 ```
-
-プロジェクト内にフォーマッタ設定がある場合はそれを優先し、ない場合は`formatters/`内の共通設定を使います。
 
 ## インストール
 
@@ -58,33 +52,23 @@ Neovim・Treesitter・LaTeX・Jupyterに必要なパッケージや補助ファ�
 ~/.config/nvim/install.sh
 ```
 
-GitHub連携を利用する場合は、認証を行ってください。
-
-```bash
-gh auth login
-```
-
 ### 3. 初回起動
 
 ```bash
 nvim
 ```
 
-初回起動時に `lazy.nvim` と `Mason` により、プラグインやLSPサーバが自動でセットアップされます。
-
 ## 主要なキーマップ
 
 - `<leader>` と `<localleader>` はどちらもスペースキーに設定しています。
 - レジスタ (`"`) はシステムのクリップボードと共有されます。
-- その他のキーバインドは `<leader>` を押すと表示される `which-key` のガイドから確認できます。
 
 | キー               | モード     | 動作                                                       |
 | :----------------- | :--------- | :--------------------------------------------------------- |
 | `<C-s>`            | n, i, v    | フォーマット & 保存                                        |
 | `<leader>sq`       | n, v       | フォーマット & 保存 & バッファ削除                         |
 | `<C-g>`            | i, v, c, t | Escキー（ターミナルではノーマルモードへ移行）              |
-| `dd`               | n          | 行をブラックホールレジスタへ削除（クリップボードを維持）   |
-| `c`                | n, v       | ブラックホールレジスタを使って変更（クリップボードを維持） |
+| `dd` / `c`         | n, v       | ブラックホールレジスタへ削除・変更（クリップボードを維持） |
 | `xx` / `<leader>x` | n          | 行をクリップボードへカット                                 |
 | `p`                | v          | レジスタを上書きせずに貼り付け                             |
 | `s`                | n, v, o    | Flashによるラベルジャンプ                                  |
@@ -131,14 +115,13 @@ Neovimを起動するたびに、「ひぐらしのなく頃に」より、**園
 ### 通知メッセージ
 
 コピー・ペースト・カット・デリートの操作に応じて、アニメキャラクターたちからランダムに通知が届きます。
-登場作品は、「コードギアス」、「蒼穹のファフナー」、「青ブタ」、「艦これ」、「チェンソーマン」、「攻殻機動隊 S.A.C.」です。
 メッセージは `lua/data/messages.lua` から自由に変更できます。
-
-#### お気に入りのメッセージたち
 
 ![nvim-notify](./.github/assets/nvim-notify.png)
 
-_※ 旧UIで撮影したイメージです（通知の挙動・メッセージ内容は最新と同じです）。_
+_※ 旧UIで撮影したイメージです。_
+
+特にお気に入りは、
 
 | 操作     | キャラクター            | メッセージ                                                                                                                 |
 | -------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -151,7 +134,7 @@ _※ 旧UIで撮影したイメージです（通知の挙動・メッセージ�
 
 ### Hyperとの連携
 
-Markdown編集中に `:MarkdownPreview` を実行すると、ローカルサーバのURLがクリップボードにコピーされます（タチコマからも報告（通知）が届きます。えっへん！）。
+Markdown編集中に `:MarkdownPreview` を実行すると、ローカルサーバのURLがクリップボードにコピーされます（タチコマからも報告が届きます。えっへん！）。
 自作の [Webview機能内蔵Hyper](https://github.com/Samemaru07/hyper-webview-fork/tree/main) と組み合わせれば、分割したペイン上でそのままプレビューのリアルタイム同期が可能です。
 
 ![hyper-webview](./.github/assets/hyper-webview.png)

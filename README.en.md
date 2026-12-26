@@ -6,13 +6,13 @@
 
 ## Features
 
-- **Colorscheme**: A calm palette based on [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim)
+- **Colorscheme**: [kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim)
 - **Plugin management**: Automatic setup of plugins, LSP servers, and formatters with [lazy.nvim](https://github.com/folke/lazy.nvim) and [Mason](https://github.com/williamboman/mason.nvim)
-- **Language support**: LSP and formatting for Lua, Python, C, web languages, Bash, LaTeX, PHP, SQL, QML, and more
-- **Writing and research**: LaTeX and Jupyter execution with [VimTeX](https://github.com/lervag/vimtex) and [Molten](https://github.com/benlubas/molten-nvim)
-- **Custom snippets**: Input helpers for LaTeX and BibTeX
-- **Fast search and navigation**: Find files and jump through text with [Telescope](https://github.com/nvim-telescope/telescope.nvim) and [Flash](https://github.com/folke/flash.nvim)
-- **Character touches**: Anime characters add personality to development with the startup dashboard, notifications for editing actions, and status-line messages based on save state
+- **Language support**: Lua, Python, C, web languages, Bash, LaTeX, PHP, SQL, and QML (with LSP and formatting support)
+- **Writing and research**: [VimTeX](https://github.com/lervag/vimtex) and [Molten](https://github.com/benlubas/molten-nvim)
+- **Custom snippets**: For LaTeX and BibTeX
+- **Search and navigation**: [Telescope](https://github.com/nvim-telescope/telescope.nvim) and [Flash](https://github.com/folke/flash.nvim)
+- **Character touches**: Dashboard welcome and notifications for editing actions
 
 ## Requirements
 
@@ -21,15 +21,11 @@
 
 ## Directory Structure
 
-```
+```text
 nvim/
     ├ init.lua              # Entry point
     ├ lazy-lock.json        # Plugin lockfile
-    ├ formatters/           # Formatter configurations
-    │   ├ .clang-format     # C-family languages
-    │   ├ pint.json         # PHP
-    │   ├ prettier.json     # HTML/CSS/JS/TS/JSON/Markdown
-    │   └ stylua.toml       # Lua
+    ├ formatters/           # Shared formatter configurations by language
     ├ lua/
     │   ├ core/             # Options, keymaps, and autocmds
     │   ├ plugins/          # Plugin configurations (lazy.nvim)
@@ -38,8 +34,6 @@ nvim/
     └ .github/
         └ assets/           # README images
 ```
-
-Project formatter configurations take precedence; shared configurations in `formatters/` are used when none are found.
 
 ## Installation
 
@@ -58,33 +52,23 @@ Install the packages and auxiliary files required for Neovim, Treesitter, LaTeX,
 ~/.config/nvim/install.sh
 ```
 
-If you use GitHub integration, authenticate with:
-
-```bash
-gh auth login
-```
-
 ### 3. First launch
 
 ```bash
 nvim
 ```
 
-On first launch, `lazy.nvim` and `Mason` automatically set up plugins and LSP servers.
-
 ## Keymaps
 
 - Both `<leader>` and `<localleader>` are mapped to Space.
 - Registers (`"`) are shared with the system clipboard.
-- For other keymaps, press `<leader>` to see the `which-key` guide.
 
 | Key                | Mode                 | Action                                                   |
 | :----------------- | :------------------- | :------------------------------------------------------- |
 | `<C-s>`            | n, i, v              | Format and save                                          |
 | `<leader>sq`       | n, v                 | Format, save, and delete the buffer                      |
 | `<C-g>`            | i, v, c, t           | Escape (switch to terminal normal mode in a terminal)    |
-| `dd`               | n                    | Delete the line to the black-hole register (preserve clipboard) |
-| `c`                | n, v                 | Change using the black-hole register (preserve clipboard)       |
+| `dd` / `c`         | n, v                 | Delete or change through the black-hole register (preserve clipboard) |
 | `xx` / `<leader>x` | n                    | Cut line to the clipboard                                |
 | `p`                | v                    | Paste without overwriting the register                   |
 | `s`                | n, v, o              | Jump to a label with Flash                               |
@@ -129,14 +113,14 @@ The art was created with the [Braille ASCII Art Generator](https://lazesoftware.
 
 ### Notification Messages
 
-Random messages from anime characters appear in response to copy, paste, cut, and delete actions. Featured series include "Code Geass", "Fafner in the Azure", "Rascal Does Not Dream of Bunny Girl Senpai", "Kantai Collection", "Chainsaw Man", and "Ghost in the Shell: S.A.C.".
+Random messages from anime characters appear in response to copy, paste, cut, and delete actions.
 You can edit the messages in `lua/data/messages.lua`.
-
-#### Favorite Messages
 
 ![nvim-notify](./.github/assets/nvim-notify.png)
 
-_Note: This image was captured with the old UI. The notification behavior and messages are unchanged._
+_Note: This image was captured with the old UI._
+
+Favorite messages:
 
 | Action | Character                  | Message                                                                                                                      |
 | ------ | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -149,7 +133,7 @@ _Note: This image was captured with the old UI. The notification behavior and me
 
 ### Hyper Integration
 
-While editing Markdown, run `:MarkdownPreview` to copy the local server URL to the clipboard. Tachikoma will let you know when it's ready!
+While editing Markdown, run `:MarkdownPreview` to copy the local server URL to the clipboard. Tachikoma will let you know with a notification!
 
 Combine this with my [Hyper fork with built-in Webview](https://github.com/Samemaru07/hyper-webview-fork/tree/main) to split a pane and open the URL there for a live preview—no need to arrange a separate browser window.
 
