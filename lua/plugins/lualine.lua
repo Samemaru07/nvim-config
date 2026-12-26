@@ -109,6 +109,7 @@ return {
 					"ModeChanged",
 					"RecordingEnter",
 					"RecordingLeave",
+					"DiagnosticChanged",
 				},
 			},
 		},
@@ -154,16 +155,6 @@ return {
 					color = { fg = "#f38ba8", gui = "bold" },
 				},
 				{
-					"diagnostics",
-					cond = is_regular_buffer,
-					symbols = {
-						error = "\u{f057} ",
-						warn = "\u{f071} ",
-						hint = "\u{f0eb} ",
-						info = "\u{f05a} ",
-					},
-				},
-				{
 					"diff",
 					cond = is_regular_buffer,
 					symbols = { added = "\u{f0fe} ", modified = "\u{f14b} ", removed = "\u{f146} " },
@@ -171,6 +162,19 @@ return {
 						local s = vim.b.gitsigns_status_dict
 						return s and { added = s.added, modified = s.changed, removed = s.removed } or nil
 					end,
+				},
+				{
+					"diagnostics",
+					cond = is_regular_buffer,
+					sections = { "error", "warn", "info", "hint" },
+					always_visible = false,
+					colored = true,
+					symbols = {
+						error = "\u{f057} ",
+						warn = "\u{f071} ",
+						hint = "\u{f0eb} ",
+						info = "\u{f05a} ",
+					},
 				},
 				{
 					"filetype",
