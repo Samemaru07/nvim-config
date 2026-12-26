@@ -73,32 +73,10 @@
 - filetypeごとのフォーマット・補完・構文解析が維持される
 - lualineとpyrightのroot検出が維持される
 
-## 残りのステップ
-
-優先順は以下の通り。
-
 ### 5. alphaのヘッダーアートを分離する
 
-`lua/plugins/alpha.lua`から長いアスキーアートを別のデータファイルへ移す。
-
-候補:
-
-- `lua/data/alpha.lua`
-- `lua/data/dashboard.lua`
-
-分離する内容:
-
-- header art
-- footerのセリフ
-- ボタン表示
-- 起動時間表示用の処理
-
-残す内容:
-
-- alphaのレイアウト構築
-- キーバッファローカルマップ
-- 不透明な背景ハイライト
-- VeryLazy時のfooter更新
+- header art、footerのセリフ、ボタン表示、起動時間表示処理を`lua/data/alpha.lua`へ分離
+- レイアウト、キーマップ、不透明背景、VeryLazy時のfooter更新は`lua/plugins/alpha.lua`に維持
 
 完了時の確認項目:
 
@@ -106,8 +84,6 @@
 - header、footer、ボタンを独立して変更できる
 - 画像生成手順のREADME記載とファイル配置が一致する
 
-## 推奨する実施順
+## 残りのステップ
 
-1. alphaのヘッダーアート分離
-
-各ステップの完了後は、関連する設定をヘッドレスモードで読み込む確認と、Lua構文チェックを行う。
+なし。
