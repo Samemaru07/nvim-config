@@ -25,7 +25,11 @@
 nvim/
     ├ init.lua              # エントリーポイント
     ├ lazy-lock.json        # プラグインのロックファイル
-    ├ .clang-format         # C系言語用フォーマッタ (C, C++, Objective-*対応)
+    ├ formatters/           # フォーマッタ設定
+    │   ├ .clang-format     # C系言語用
+    │   ├ pint.json         # PHP用
+    │   ├ prettier.json     # HTML/CSS/JS/TS/JSON/Markdown用
+    │   └ stylua.toml       # Lua用
     ├ lua/
     │   ├ core/             # オプション・キーマップ・オートコマンド
     │   ├ plugins/          # プラグイン設定 (lazy.nvim)
@@ -34,6 +38,8 @@ nvim/
     └ .github/
         └ assets/           # README用画像
 ```
+
+プロジェクト内にフォーマッタ設定がある場合はそれを優先し、ない場合は`formatters/`内の共通設定を使います。
 
 ## インストール
 

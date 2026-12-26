@@ -25,7 +25,11 @@
 nvim/
     ├ init.lua              # Entry point
     ├ lazy-lock.json        # Plugin lockfile
-    ├ .clang-format         # Formatter for C-family languages (C, C++, Objective-*)
+    ├ formatters/           # Formatter configurations
+    │   ├ .clang-format     # C-family languages
+    │   ├ pint.json         # PHP
+    │   ├ prettier.json     # HTML/CSS/JS/TS/JSON/Markdown
+    │   └ stylua.toml       # Lua
     ├ lua/
     │   ├ core/             # Options, keymaps, and autocmds
     │   ├ plugins/          # Plugin configurations (lazy.nvim)
@@ -34,6 +38,8 @@ nvim/
     └ .github/
         └ assets/           # README images
 ```
+
+Project formatter configurations take precedence; shared configurations in `formatters/` are used when none are found.
 
 ## Installation
 
