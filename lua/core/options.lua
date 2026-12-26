@@ -1,5 +1,5 @@
 -- 表示
-vim.opt.emoji = false
+vim.opt.emoji = true
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.cursorline = true
