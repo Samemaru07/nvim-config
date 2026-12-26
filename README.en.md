@@ -2,7 +2,7 @@
 
 🇯🇵 [日本語](./README.md) | 🇺🇸 English
 
-![header](./assets/header.png)
+![header](./.github/assets/header.png)
 
 ## Features
 
@@ -31,7 +31,8 @@ nvim/
     │   ├ plugins/          # Plugin configurations (lazy.nvim)
     │   ├ data/             # Notification message data
     │   └ snippets/         # Custom snippets
-    └ assets/               # README images
+    └ .github/
+        └ assets/           # README images
 ```
 
 ## Installation
@@ -95,7 +96,7 @@ On first launch, `lazy.nvim` and `Mason` automatically set up plugins and LSP se
 
 Every time Neovim starts, ASCII art and a quote from **Mion Sonozaki** of "Higurashi When They Cry" welcome you.
 
-![dashboard](./assets/dashboard.png)
+![dashboard](./.github/assets/dashboard.png)
 
 > She's my first love. I would love to have her as my wife.
 
@@ -114,7 +115,7 @@ The art was created with the [Braille ASCII Art Generator](https://lazesoftware.
 3. Click `クリップボードにコピー` (Copy to Clipboard) and assign the result to `header_art` in `lua/plugins/alpha.lua`.
     - Trim some lines from the top and bottom so the quote remains visible.
 
-![dashboard-making](./assets/dashboard-making-figure.png)
+![dashboard-making](./.github/assets/dashboard-making-figure.png)
 
 > Mion's image is from [this post](https://x.com/5sVzDwTrW9kzYjs/status/1810690455992205717).
 
@@ -127,7 +128,7 @@ You can edit the messages in `lua/data/messages.lua`.
 
 #### Favorite Messages
 
-![nvim-notify](./assets/nvim-notify.png)
+![nvim-notify](./.github/assets/nvim-notify.png)
 
 _Note: This image was captured with the old UI. The notification behavior and messages are unchanged._
 
@@ -144,7 +145,7 @@ _Note: This image was captured with the old UI. The notification behavior and me
 
 A message inspired by famous Gundam quotes is displayed according to whether the file has been saved. Edit these messages in `lua/plugins/lualine.lua`.
 
-![lualine](./assets/lualine.png)
+![lualine](./.github/assets/lualine.png)
 
 | State   | Character                            | Message                      |
 | ------- | ------------------------------------ | ---------------------------- |
@@ -163,7 +164,7 @@ While editing Markdown, run `:MarkdownPreview` to copy the local server URL to t
 
 Combine this with my [Hyper fork with built-in Webview](https://github.com/Samemaru07/hyper-webview-fork/tree/main) to split a pane and open the URL there for a live preview—no need to arrange a separate browser window.
 
-![hyper-webview](./assets/hyper-webview.png)
+![hyper-webview](./.github/assets/hyper-webview.png)
 
 ## License
 
