@@ -33,6 +33,9 @@ return {
 			lsp_format = "fallback", -- formatters_by_ftに未定義のftはLSPのフォーマット機能にフォールバック
 		},
 		formatters = {
+			stylua = {
+				prepend_args = { "--config-path", formatter_config_dir .. "/stylua.toml" },
+			},
 			["clang-format"] = {
 				args = {
 					"--style=file:" .. formatter_config_dir .. "/.clang-format",
@@ -41,12 +44,7 @@ return {
 				},
 			},
 			prettier = {
-				prepend_args = function(_, ctx)
-					if ctx.filename:match("%.jsonc$") then
-						return { "--tab-width", "4", "--trailing-comma", "none" }
-					end
-					return { "--tab-width", "4" }
-				end,
+				prepend_args = { "--config", formatter_config_dir .. "/prettier.json" },
 			},
 			latexindent = {
 				prepend_args = { "-g", "/dev/null" },
