@@ -41,13 +41,7 @@ function M.setup()
 	end
 
 	map("n", "<leader>rr", function()
-		for name, _ in pairs(package.loaded) do
-			if name:match("^core") or name:match("^ui") then
-				package.loaded[name] = nil
-			end
-		end
-		dofile(vim.fn.stdpath("config") .. "/init.lua")
-		vim.notify("Neovim Config Reloaded (Full)!", vim.log.levels.INFO)
+		require("core.reload").reload()
 	end, opts)
 
 	map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })

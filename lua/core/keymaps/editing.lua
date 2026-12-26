@@ -157,7 +157,7 @@ function M.setup()
 			vim.cmd("%!xxd")
 			vim.b.is_hex = true
 		end
-	end, { desc = "Toggle Hex View" })
+	end, { desc = "Toggle Hex View", force = true })
 end
 
 return M
