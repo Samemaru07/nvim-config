@@ -1,3 +1,23 @@
+local web_filetypes = require("core.filetypes").web
+
+local formatters_by_ft = {
+	lua = { "stylua" },
+	python = { "black" },
+	c = { "clang-format" },
+	json = { "prettier" },
+	jsonc = { "prettier" },
+	markdown = { "prettier" },
+	sh = { "shfmt" },
+	tex = { "latexindent" },
+	php = { "pint" },
+	sql = { "pg_format" },
+	qml = { "qmlformat" },
+}
+
+for _, filetype in ipairs(web_filetypes.all) do
+	formatters_by_ft[filetype] = { "prettier" }
+end
+
 return {
 	"stevearc/conform.nvim",
 	version = "v9.1.0",
@@ -6,25 +26,7 @@ return {
 	opts = {
 		-- 対応言語は導入済みのLSPサーバに合わせて設定
 		--pyright/texlab/marksmanにはフォーマット機能がないためconformで代替
-		formatters_by_ft = {
-			lua = { "stylua" },
-			python = { "black" },
-			c = { "clang-format" },
-			html = { "prettier" },
-			css = { "prettier" },
-			javascript = { "prettier" },
-			javascriptreact = { "prettier" },
-			typescript = { "prettier" },
-			typescriptreact = { "prettier" },
-			json = { "prettier" },
-			jsonc = { "prettier" },
-			markdown = { "prettier" },
-			sh = { "shfmt" },
-			tex = { "latexindent" },
-			php = { "pint" },
-			sql = { "pg_format" },
-			qml = { "qmlformat" },
-		},
+		formatters_by_ft = formatters_by_ft,
 		format_on_save = {
 			timeout_ms = 500,
 			lsp_format = "fallback", -- formatters_by_ftに未定義のftはLSPのフォーマット機能にフォールバック
@@ -43,7 +45,7 @@ return {
 				prepend_args = { "-g", "/dev/null" },
 			},
 			pint = {
-				args = { "--config", vim.fn.expand("~/.config/nvim/pint.json"), "$FILENAME" },
+				args = { "--config", vim.fn.stdpath("config") .. "/pint.json", "$FILENAME" },
 			},
 			qmlformat = {
 				-- ArchのQT6はPATH外にあるため、フルパスで指定する

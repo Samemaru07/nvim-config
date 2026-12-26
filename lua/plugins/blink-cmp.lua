@@ -1,3 +1,10 @@
+local web_react_filetypes = require("core.filetypes").web.react
+local blocked_auto_bracket_filetypes = vim.list_extend(vim.deepcopy(web_react_filetypes), {
+	"vue",
+	"tex",
+	"plaintex",
+})
+
 return {
 	"saghen/blink.cmp",
 	version = "1.*",
@@ -23,10 +30,10 @@ return {
 				auto_brackets = {
 					-- texlabは全コマンドをFunction種別で返し、引数なしコマンドにも括弧が付くため、tex系を対象外にする
 					kind_resolution = {
-						blocked_filetypes = { "typescriptreact", "javascriptreact", "vue", "tex", "plaintex" },
+						blocked_filetypes = vim.deepcopy(blocked_auto_bracket_filetypes),
 					},
 					semantic_token_resolution = {
-						blocked_filetypes = { "typescriptreact", "javascriptreact", "vue", "tex", "plaintex" },
+						blocked_filetypes = vim.deepcopy(blocked_auto_bracket_filetypes),
 					},
 				},
 			},

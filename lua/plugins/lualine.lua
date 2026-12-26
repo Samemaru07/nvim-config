@@ -1,3 +1,5 @@
+local project = require("core.project")
+
 local function is_ui_buffer()
 	return vim.bo.filetype == "alpha" or vim.bo.filetype == "oil"
 end
@@ -10,15 +12,14 @@ local function is_regular_buffer()
 	return vim.bo.buftype == "" and not is_ui_buffer()
 end
 
-local root_patterns = { ".git", "lua", "package.json", "Makefile", "Cargo.toml", "go.mod", "pyproject.toml" }
-
 local function get_cwd()
-	return vim.uv.fs_realpath(vim.uv.cwd() or vim.fn.getcwd()) or (vim.uv.cwd() or vim.fn.getcwd())
+	local cwd = vim.uv.cwd() or vim.fn.getcwd()
+	return vim.uv.fs_realpath(cwd) or cwd
 end
 
 local function get_root()
 	local path = vim.api.nvim_buf_get_name(0)
-	local root = path ~= "" and vim.fs.root(path, root_patterns) or nil
+	local root = path ~= "" and project.find_project_root(path) or nil
 	return root and (vim.uv.fs_realpath(root) or root) or get_cwd()
 end
 
