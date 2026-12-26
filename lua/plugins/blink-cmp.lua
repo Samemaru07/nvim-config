@@ -46,6 +46,19 @@ return {
 				tex = { inherit_defaults = true, "omni" },
 			},
 			providers = {
+				lsp = {
+					transform_items = function(_, items)
+						if not vim.tbl_contains({ "tex", "plaintex" }, vim.bo.filetype) then
+							return items
+						end
+						return vim.tbl_filter(function(item)
+							return not (
+								item.kind == vim.lsp.protocol.CompletionItemKind.Function
+								and item.detail == "user-defined"
+							)
+						end, items)
+					end,
+				},
 				omni = {
 					transform_items = function(_, items)
 						-- texlabの候補と重複するため、omniの候補はsiunitxのコマンドだけに絞る
