@@ -2,7 +2,7 @@
 
 🇯🇵 日本語 | 🇺🇸 [English](/README.en.md)
 
-![header](./assets/header.png)
+![header](./.github/assets/header.png)
 
 ## 特徴
 
@@ -31,7 +31,8 @@ nvim/
     │   ├ plugins/          # プラグイン設定 (lazy.nvim)
     │   ├ data/             # 通知メッセージ・ダッシュボードデータ
     │   └ snippets/         # 自作スニペット
-    └ assets/               # README用画像
+    └ .github/
+        └ assets/           # README用画像
 ```
 
 ## インストール
@@ -71,22 +72,23 @@ nvim
 - レジスタ (`"`) はシステムのクリップボードと共有されます。
 - その他のキーバインドは `<leader>` を押すと表示される `which-key` のガイドから確認できます。
 
-| キー               | モード               | 動作                                                       |
-| :----------------- | :------------------- | :--------------------------------------------------------- |
-| `<C-s>`            | n, i, v              | フォーマット & 保存                                        |
-| `<leader>sq`       | n, v                 | フォーマット & 保存 & バッファ削除                         |
-| `<C-g>`            | i, v, c, t           | Escキー（ターミナルではノーマルモードへ移行）              |
-| `dd` / `c`         | n, v                 | ブラックホールレジスタへ削除・変更（クリップボードを維持） |
-| `xx` / `<leader>x` | n                    | 行をクリップボードへカット                                 |
-| `p`                | v                    | レジスタを上書きせずに貼り付け                             |
-| `s`                | n, v, o              | Flashによるラベルジャンプ                                  |
-| `<C-\>`            | i, n, t              | ターミナルのトグル                                         |
-| `<leader>ff`       | n                    | ファイル検索（Telescope）                                  |
-| `<leader>fg`       | n                    | 全文検索 / grep（Telescope）                               |
-| `<leader>o`        | n                    | Oil起動（フローティング）                                  |
-| `<leader>g`        | n                    | LazyGit起動                                                |
-| `<localleader>ll`  | n                    | LaTeXコンパイル開始 / 停止（VimTeX）                       |
-| `<localleader>mc`  | n                    | Notebookの現在セルを実行（Molten）                         |
+| キー               | モード     | 動作                                                       |
+| :----------------- | :--------- | :--------------------------------------------------------- |
+| `<C-s>`            | n, i, v    | フォーマット & 保存                                        |
+| `<leader>sq`       | n, v       | フォーマット & 保存 & バッファ削除                         |
+| `<C-g>`            | i, v, c, t | Escキー（ターミナルではノーマルモードへ移行）              |
+| `dd`               | n          | 行をブラックホールレジスタへ削除（クリップボードを維持）   |
+| `c`                | n, v       | ブラックホールレジスタを使って変更（クリップボードを維持） |
+| `xx` / `<leader>x` | n          | 行をクリップボードへカット                                 |
+| `p`                | v          | レジスタを上書きせずに貼り付け                             |
+| `s`                | n, v, o    | Flashによるラベルジャンプ                                  |
+| `<C-\>`            | i, n, t    | ターミナルのトグル                                         |
+| `<leader>ff`       | n          | ファイル検索（Telescope）                                  |
+| `<leader>fg`       | n          | 全文検索 / grep（Telescope）                               |
+| `<leader>o`        | n          | Oil起動（フローティング）                                  |
+| `<leader>g`        | n          | LazyGit起動                                                |
+| `<localleader>ll`  | n          | LaTeXコンパイル開始 / 停止（VimTeX）                       |
+| `<localleader>mc`  | n          | Notebookの現在セルを実行（Molten）                         |
 
 ## こだわりポイント
 
@@ -94,7 +96,7 @@ nvim
 
 Neovimを起動するたびに、「ひぐらしのなく頃に」より、**園崎 魅音**ちゃんのアスキーアートとセリフが出迎えてくれます。
 
-![dashboard](./assets/dashboard.png)
+![dashboard](./.github/assets/dashboard.png)
 
 > 私の初恋の娘です。
 > ぜひお嫁さんになっていただきたい。
@@ -114,7 +116,7 @@ Neovimを起動するたびに、「ひぐらしのなく頃に」より、**園
 3. `クリップボードにコピー` ボタンを押して、`lua/data/alpha.lua` の `header_art` に代入します。
     - セリフが見えるように、上下を多少カットするのがベストです。
 
-![dashboard-making](./assets/dashboard-making-figure.png)
+![dashboard-making](./.github/assets/dashboard-making-figure.png)
 
 > 魅音ちゃんの画像は[コチラ](https://x.com/5sVzDwTrW9kzYjs/status/1810690455992205717)から引用しました。
 
@@ -128,7 +130,7 @@ Neovimを起動するたびに、「ひぐらしのなく頃に」より、**園
 
 #### お気に入りのメッセージたち
 
-![nvim-notify](./assets/nvim-notify.png)
+![nvim-notify](./.github/assets/nvim-notify.png)
 
 _※ 旧UIで撮影したイメージです（通知の挙動・メッセージ内容は最新と同じです）。_
 
@@ -141,30 +143,12 @@ _※ 旧UIで撮影したイメージです（通知の挙動・メッセージ�
 
 > 尊い。尊すぎるよ。
 
-### ステータスライン
-
-ファイルの保存状態に応じて、ガンダムの名言をオマージュしたメッセージが表示されます。
-ステータスメッセージは `lua/plugins/lualine.lua` から変更できます。
-
-![lualine](./assets/lualine.png)
-
-| 状態     | キャラクター                          | メッセージ                           |
-| -------- | ------------------------------------- | ------------------------------------ |
-| 保存済み | シャア・アズナブル (機動戦士ガンダム) | 保存しておけばどうということはない！ |
-| 未保存   | カミーユ・ビダン (機動戦士Zガンダム)  | そんなファイル、保存してやる！！     |
-
-> 元ネタ:\
-> 「当たらなければどうということはない！」(シャア・アズナブル / 機動戦士ガンダム 第2話「ガンダム破壊命令」)\
-> 「そんな大人、修正してやる！」(カミーユ・ビダン / 機動戦士Zガンダム 第13話「シャトル発進」)
-
-> 私が思いついたのはこの程度ですが、非常に満足しています。
-
 ### Hyperとの連携
 
 Markdown編集中に `:MarkdownPreview` を実行すると、ローカルサーバのURLがクリップボードにコピーされます（タチコマからも報告（通知）が届きます。えっへん！）。
 自作の [Webview機能内蔵Hyper](https://github.com/Samemaru07/hyper-webview-fork/tree/main) と組み合わせれば、分割したペイン上でそのままプレビューのリアルタイム同期が可能です。
 
-![hyper-webview](./assets/hyper-webview.png)
+![hyper-webview](./.github/assets/hyper-webview.png)
 
 ## ライセンス
 
