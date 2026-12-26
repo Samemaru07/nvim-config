@@ -35,23 +35,10 @@
 - モジュールごとの構文エラーがない
 - Neovimをヘッドレスモードで起動できる
 
-## 残りのステップ
-
-優先順は以下の通り。
-
 ### 2. 起動処理を責務ごとに整理する
 
-`init.lua` のプラグインローダー以外の処理を、既存のコアモジュールへ移動する。
-
-対象:
-
-- `vim.opt.emoji = false`
-- Fcitx5をInsertLeave / CmdlineLeave時に無効化するautocmd
-
-移動先:
-
-- emoji設定は `lua/core/options.lua`
-- Fcitx5のautocmdは `lua/core/autocmds.lua`
+- `vim.opt.emoji = false`を`lua/core/options.lua`へ移動
+- Fcitx5のautocmdを`lua/core/autocmds.lua`へ移動
 - `init.lua`にはleader設定、コアモジュール読み込み、lazy.nvim導入、`lazy.setup()`のみを残す
 
 完了時の確認項目:
@@ -59,6 +46,10 @@
 - 起動時にemoji設定が適用される
 - InsertLeaveとCmdlineLeaveでFcitx5が無効化される
 - `init.lua`から設定処理の重複がなくなる
+
+## 残りのステップ
+
+優先順は以下の通り。
 
 ### 3. 設定リロード処理を見直す
 
@@ -140,9 +131,8 @@
 
 ## 推奨する実施順
 
-1. 起動処理の整理
-2. 設定リロード処理の修正
-3. 重複表現とハードコードの共通化
-4. alphaのヘッダーアート分離
+1. 設定リロード処理の修正
+2. 重複表現とハードコードの共通化
+3. alphaのヘッダーアート分離
 
 各ステップの完了後は、関連する設定をヘッドレスモードで読み込む確認と、Lua構文チェックを行う。

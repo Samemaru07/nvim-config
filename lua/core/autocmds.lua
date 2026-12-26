@@ -9,3 +9,10 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "TermClose" }, {
 		end
 	end,
 })
+
+vim.api.nvim_create_autocmd({ "InsertLeave", "CmdlineLeave" }, {
+	group = vim.api.nvim_create_augroup("FcitxOff", { clear = true }),
+	callback = function()
+		vim.fn.system({ "fcitx5-remote", "-c" })
+	end,
+})
