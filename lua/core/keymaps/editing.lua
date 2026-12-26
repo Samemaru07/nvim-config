@@ -17,14 +17,11 @@ function M.setup()
 				end
 
 				if err and not err:find("No formatters available") then
-					vim.fn.setqflist({}, " ", {
-						title = "Conform",
-						items = { { text = "Conform: " .. err, type = "E" } },
-					})
-					vim.cmd("copen")
-				elseif vim.fn.getqflist({ title = 0 }).title == "Conform" then
-					vim.fn.setqflist({}, "r", { title = "", items = {} })
-					vim.cmd("cclose")
+					vim.notify(
+						err,
+						vim.log.levels.ERROR,
+						{ title = "フォーマットエラー" }
+					)
 				end
 
 				if vim.api.nvim_buf_get_name(bufnr) ~= "" then
