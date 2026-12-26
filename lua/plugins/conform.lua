@@ -1,4 +1,5 @@
 local web_filetypes = require("core.filetypes").web
+local formatter_config_dir = vim.fn.stdpath("config") .. "/formatters"
 
 local formatters_by_ft = {
 	lua = { "stylua" },
@@ -32,9 +33,15 @@ return {
 			lsp_format = "fallback", -- formatters_by_ftに未定義のftはLSPのフォーマット機能にフォールバック
 		},
 		formatters = {
+			["clang-format"] = {
+				args = {
+					"--style=file:" .. formatter_config_dir .. "/.clang-format",
+					"--assume-filename",
+					"$FILENAME",
+				},
+			},
 			prettier = {
 				prepend_args = function(_, ctx)
-					-- .jsoncの末尾カンマは付けない
 					if ctx.filename:match("%.jsonc$") then
 						return { "--tab-width", "4", "--trailing-comma", "none" }
 					end
@@ -45,7 +52,7 @@ return {
 				prepend_args = { "-g", "/dev/null" },
 			},
 			pint = {
-				args = { "--config", vim.fn.stdpath("config") .. "/pint.json", "$FILENAME" },
+				args = { "--config", formatter_config_dir .. "/pint.json", "$FILENAME" },
 			},
 			qmlformat = {
 				-- ArchのQT6はPATH外にあるため、フルパスで指定する
