@@ -77,8 +77,8 @@ On first launch, `lazy.nvim` and `Mason` automatically set up plugins and LSP se
 | `<C-s>`            | n, i, v              | Format and save                                          |
 | `<leader>sq`       | n, v                 | Format, save, and delete the buffer                      |
 | `<C-g>`            | i, v, c, t           | Escape (switch to terminal normal mode in a terminal)    |
-| `dd`               | n                    | Delete line to the black-hole register                           |
-| `c`                | n, v                 | Change to the black-hole register (preserve clipboard)           |
+| `dd`               | n                    | Delete the line to the black-hole register (preserve clipboard) |
+| `c`                | n, v                 | Change using the black-hole register (preserve clipboard)       |
 | `xx` / `<leader>x` | n                    | Cut line to the clipboard                                |
 | `p`                | v                    | Paste without overwriting the register                   |
 | `s`                | n, v, o              | Jump to a label with Flash                               |
@@ -112,7 +112,7 @@ The art was created with the [Braille ASCII Art Generator](https://lazesoftware.
 2. Open the site, select `画像から` (From Image), and set `拡大縮小` (Scale) to around 30%.
     - Open `詳細設定` (Advanced Settings), check `ネガポジ反転する` (Invert), and click `実行` (Run).
     - Adjust the font size to match your environment. A black background can make the result easier to see; the result text block can also be resized.
-3. Click `クリップボードにコピー` (Copy to Clipboard) and assign the result to `header_art` in `lua/plugins/alpha.lua`.
+3. Click `クリップボードにコピー` (Copy to Clipboard) and assign the result to `header_art` in `lua/data/alpha.lua`.
     - Trim some lines from the top and bottom so the quote remains visible.
 
 ![dashboard-making](./.github/assets/dashboard-making-figure.png)
@@ -140,23 +140,6 @@ _Note: This image was captured with the old UI. The notification behavior and me
 | Delete | Tachikoma (GitS: S.A.C.)   | I cut it out!<br>I cut out 3 lines! I'll bring them over here for now. ...Huh? Where was I supposed to carry them again?     |
 
 > Precious. Absolutely precious.
-
-### Status Line
-
-A message inspired by famous Gundam quotes is displayed according to whether the file has been saved. Edit these messages in `lua/plugins/lualine.lua`.
-
-![lualine](./.github/assets/lualine.png)
-
-| State   | Character                            | Message                      |
-| ------- | ------------------------------------ | ---------------------------- |
-| Saved   | Char Aznable (Mobile Suit Gundam)    | Saving is no big deal!       |
-| Unsaved | Kamille Bidan (Mobile Suit Z Gundam) | I'll save a file like that!! |
-
-> References:<br>
-> "It's no big deal if it doesn't hit!" (Char Aznable / Mobile Suit Gundam, Episode 2: "Destroy Gundam")<br>
-> "I'll correct an adult like that!" (Kamille Bidan / Mobile Suit Z Gundam, Episode 13: "The Shuttle Launch")
-
-> This is all I could come up with, but I'm very satisfied.
 
 ### Hyper Integration
 
