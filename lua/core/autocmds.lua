@@ -1,4 +1,6 @@
 local checktime_group = vim.api.nvim_create_augroup("checktime-on-external-change", { clear = true })
+local fcitx_group = vim.api.nvim_create_augroup("FcitxOff", { clear = true })
+local timer = vim.uv.new_timer()
 
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "TermClose" }, {
 	group = checktime_group,
@@ -11,8 +13,19 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "TermClose" }, {
 })
 
 vim.api.nvim_create_autocmd({ "InsertLeave", "CmdlineLeave" }, {
-	group = vim.api.nvim_create_augroup("FcitxOff", { clear = true }),
+	group = fcitx_group,
 	callback = function()
-		vim.fn.system({ "fcitx5-remote", "-c" })
+		timer:stop()
+		timer:start(
+			50,
+			0,
+			vim.schedule_wrap(function()
+				-- 50ms後にまだインサートモード・コマンドラインモードに戻っていなければIMEをオフにする
+				local mode = vim.api.nvim_get_mode().mode
+				if mode ~= "i" and mode ~= "c" then
+					vim.fn.system({ "fcitx5-remote", "-c" })
+				end
+			end)
+		)
 	end,
 })
